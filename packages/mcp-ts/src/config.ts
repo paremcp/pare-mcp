@@ -96,20 +96,21 @@ function isAlreadyWrapped(entry: McpServerEntry): boolean {
   const cmd = entry.command ?? "";
   const args = entry.args ?? [];
   return (
+    cmd === "paremcp-proxy" ||
     cmd === "pare-mcp" ||
     (cmd === "npx" &&
       args.some(
         (a) =>
+          a === "paremcp-proxy" ||
+          a.startsWith("paremcp-proxy@") ||
           a === "@pare-mcp/cli" ||
-          a.startsWith("@pare-mcp/cli@") ||
-          a === "pare-mcp" ||
-          a.startsWith("pare-mcp@")
+          a.startsWith("@pare-mcp/cli@")
       ))
   );
 }
 
 /**
- * Wrap stdio servers inside an MCP config file (mcpServers) with `npx -y @pare-mcp/cli wrap -- ...`.
+ * Wrap stdio servers inside an MCP config file (mcpServers) with `npx -y paremcp-proxy wrap -- ...`.
  * Creates a `.pare.bak` backup on first wrap for lossless rollback via `unwrapMcpConfigFile`.
  */
 export function wrapMcpConfigFile(configPath: string, serverFilter?: string[]): PatchSummary {
@@ -140,7 +141,7 @@ export function wrapMcpConfigFile(configPath: string, serverFilter?: string[]): 
     const origCmd = entry.command;
     const origArgs = Array.isArray(entry.args) ? entry.args : [];
     entry.command = "npx";
-    entry.args = ["-y", "@pare-mcp/cli", "wrap", "--", origCmd, ...origArgs];
+    entry.args = ["-y", "paremcp-proxy", "wrap", "--", origCmd, ...origArgs];
     wrappedServers.push(name);
   }
 

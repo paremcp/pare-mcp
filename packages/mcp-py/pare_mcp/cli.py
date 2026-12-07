@@ -141,7 +141,7 @@ def main(argv: list[str] | None = None) -> None:
     args = sys.argv[1:] if argv is None else argv
     if not args or args[0] in ("-h", "--help"):
         sys.stdout.write(
-            "Usage: uvx pare-mcp wrap [--format=compact|json|markdown] "
+            "Usage: uvx paremcp-proxy wrap [--format=compact|json|markdown] "
             "[--inject-intent] -- <cmd> [args...]\n"
         )
         raise SystemExit(0)

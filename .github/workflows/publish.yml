@@ -20,13 +20,13 @@ jobs:
         with:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
+      # npm >= 11.5.1 required for OIDC Trusted Publishing (zero static NPM_TOKEN)
+      - run: npm install -g npm@latest
       - run: npm ci || npm install
       - run: npm run typecheck
       - run: npm run build
       - run: npm test
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   publish-pypi:
     runs-on: ubuntu-latest
@@ -45,8 +45,7 @@ jobs:
       - run: .venv/bin/ruff check pare_mcp tests
       - run: .venv/bin/pytest
       - run: uv build
+      # Uses PyPI OIDC Trusted Publisher (zero static PYPI_API_TOKEN)
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: packages/mcp-py/dist
-          # Uses PyPI Trusted Publisher (OIDC) by default; or set PYPI_API_TOKEN secret if preferred
-          password: ${{ secrets.PYPI_API_TOKEN }}

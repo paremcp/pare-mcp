@@ -235,7 +235,7 @@ describe("pare-mcp TypeScript stdio proxy", () => {
     expect(patched.mcpServers.github.command).toBe("npx");
     expect(patched.mcpServers.github.args).toEqual([
       "-y",
-      "@pare-mcp/cli",
+      "paremcp-proxy",
       "wrap",
       "--",
       "npx",

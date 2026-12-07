@@ -27,7 +27,7 @@ def main() -> None:
     # Warm up tiktoken/orjson once to reflect warm Lambda invocation latency
     handle_pare_request(b'{"ok":true}', {"content-type": "application/json"}, config=cfg)
 
-    print(f"\n{BOLD}$ npx -y @pare-mcp/cli wrap -- npx -y @modelcontextprotocol/server-github{RESET}")
+    print(f"\n{BOLD}$ npx -y paremcp-proxy wrap -- npx -y @modelcontextprotocol/server-github{RESET}")
     time.sleep(0.4)
     print(f"{DIM}→ tools/call github:list_pull_requests (25 open PRs){RESET}\n")
     time.sleep(0.3)
