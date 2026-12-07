@@ -1,8 +1,10 @@
 # pare-mcp
 
-> Cut MCP & agent tool-output token bloat by **60–85%** in **< 25ms** — drop-in, zero-retention, fail-open.
+> Cut MCP & agent tool-output token bloat by **70–90%** in **< 25ms** — drop-in, zero-retention, fail-open.
 
 Powered by [paremcp.dev](https://paremcp.dev).
+
+![PareMCP 15-second terminal demo: 17,527 raw MCP tokens compressed to 1,697 (Stage 1) and 408 (Stage 2 cache HIT)](docs/demo.gif)
 
 ## 30-Second Quickstart (Claude Code, Cursor, Windsurf, Claude Desktop)
 

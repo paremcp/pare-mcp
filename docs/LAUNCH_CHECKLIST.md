@@ -16,18 +16,21 @@ git tag -a vX.Y.Z -m "Release vX.Y.Z" && git push origin vX.Y.Z
 ## 2. Ecosystem & Directory Listings
 
 - [x] **Official MCP Registry**: [`dev.paremcp/pare-mcp-proxy`](https://registry.modelcontextprotocol.io/v0.1/servers?search=dev.paremcp/pare-mcp-proxy) (auto-propagates to GitHub MCP Registry & Glama; HTTP domain proof at `https://paremcp.dev/.well-known/mcp-registry-auth`).
-- [ ] **Smithery**: Submit `https://github.com/paremcp/pare-mcp` (pre-configured via [`smithery.yaml`](../smithery.yaml)).
-- [ ] **Glama & mcp.so**: Confirm auto-ingestion on Glama and submit `https://github.com/paremcp/pare-mcp` on `https://mcp.so/submit`.
+- [x] **Glama**: Submitted `https://github.com/paremcp/pare-mcp`.
+- [ ] **Smithery**: Submit `https://github.com/paremcp/pare-mcp` (pre-configured via [`smithery.yaml`](../smithery.yaml)) — backlogged.
 - [ ] **x402scan / MPP Directory**: Register `https://api.paremcp.dev/v1/pare` and `/v1/billing/x402-session` (\$0.05 bundle = 250 calls @ \$0.0002/call) once CDP facilitator credentials are live.
 
-## 3. Record 15-Second Terminal Demo GIF
+## 3. 15-Second Terminal Demo GIF
+
+- [x] Generated [`docs/demo.gif`](demo.gif) (78 KB, 15.0s, 960×560, embedded in `README.md` and hosted at `https://paremcp.dev/demo.gif`).
+
+Regenerate anytime:
 
 ```bash
-# Using asciinema + agg (or vhs)
-python benchmarks/demo_terminal.py
+python3 benchmarks/generate_demo_gif.py --out docs/demo.gif
 ```
 
-Shows a 25-PR GitHub MCP response dropping from **17,527 → 1,697 tokens (90.3% saved)** in ~13ms with zero LLM cost.
+Shows a 25-PR GitHub MCP response dropping from **17,527 → 1,697 tokens (90.3% saved, Stage 1, 13ms)** and **→ 408 tokens (97.7% saved, Stage 2 cache HIT, 18ms)**.
 
 ## 4. Launch Post Copy (Show HN / Reddit / X)
 
