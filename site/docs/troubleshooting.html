@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Troubleshooting &amp; Agent Recipes — PareMCP Docs</title>
+  <meta name="description" content="Diagnose fail-open bypasses, tune timeouts and formats, preserve prompt caches, and copy ready-to-use agent instructions." />
+  <link rel="canonical" href="https://paremcp.dev/docs/troubleshooting.html" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Raw Markdown" href="/docs/troubleshooting.md" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/docs.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-actions">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
+        <a class="brand" href="/">
+          <span class="brand-mark">P/</span>
+          <span>PareMCP</span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/#playground">Playground</a>
+        <a href="/#benchmarks">Benchmarks</a>
+        <a class="active" href="/docs/index.html">Docs</a>
+        <a href="/#pricing">Pricing</a>
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <span class="search-label">Search docs</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+        <a class="nav-cta" href="https://github.com/paremcp/pare-mcp" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation sections">
+      <div class="sidebar-group">
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/index.html">Documentation Home</a></li>
+        </ul>
+      </div>
+      
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Getting Started</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/quickstart.html">Quickstart</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Clients</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/cli-and-proxy.html">CLI &amp; Stdio Proxy</a></li>
+          <li><a class="sidebar-link" href="/docs/sdk-and-frameworks.html">SDKs &amp; Agent Frameworks</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">API Reference</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/http-api.html">HTTP API Reference</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Autonomous Agents</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/x402-autonomous.html">Autonomous Agents (x402)</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Deep Dive</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/compression-engine.html">Compression Engine</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Trust &amp; Operations</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/security-privacy.html">Security &amp; Zero-Retention</a></li>
+          <li><a class="sidebar-link active" href="/docs/troubleshooting.html">Troubleshooting &amp; Agent Recipes</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-agent-box">
+        <div class="sidebar-agent-title">For AI Agents</div>
+        <div class="sidebar-agent-links">
+          <a href="/llms.txt"><span>/llms.txt</span><span class="badge">INDEX</span></a>
+          <a href="/llms-full.txt"><span>/llms-full.txt</span><span class="badge">FULL</span></a>
+          <a href="/openapi.json"><span>/openapi.json</span><span class="badge">SPEC</span></a>
+        </div>
+      </div>
+    </aside>
+    <main class="docs-main">
+      
+    <div class="docs-breadcrumb-bar">
+      <div class="docs-breadcrumb">
+        <a href="/docs/index.html">Docs</a>
+        <span>/</span>
+        <span>Trust &amp; Operations</span>
+        <span>/</span>
+        <span class="current">Troubleshooting &amp; Agent Recipes</span>
+      </div>
+      <div class="agent-page-actions">
+        <button class="doc-action-btn" id="copy-markdown-btn" type="button" data-md-url="/docs/troubleshooting.md">Copy Markdown</button>
+        <a class="doc-action-btn" href="/docs/troubleshooting.md">Raw .md</a>
+      </div>
+    </div>
+    <article class="docs-article">
+      <header class="docs-article-header">
+        <h1>Troubleshooting &amp; Agent Recipes</h1>
+        <p class="docs-article-lead">Diagnose fail-open bypasses, tune timeouts and formats, preserve prompt caches, and copy ready-to-use agent instructions.</p>
+      </header>
+      <div class="docs-content">
+        <h2 id="why-wasn-t-my-tool-output-compressed">Why Wasn't My Tool Output Compressed?<a class="heading-anchor" href="#why-wasn-t-my-tool-output-compressed" aria-label="Link to Why Wasn't My Tool Output Compressed?">#</a></h2>
+<p>Because <code>pare-mcp-proxy</code> always <strong>fails open</strong>, a bypassed or failed compression call leaves the upstream tool output untouched rather than throwing an error. Check these common causes in order:</p>
+<div class="doc-table-wrap"><table><thead><tr><th style="text-align:left">Symptom</th><th style="text-align:left">Likely Cause</th><th style="text-align:left">Fix</th></tr></thead><tbody><tr><td style="text-align:left">Small tool output returned verbatim</td><td style="text-align:left">Client skips payloads <code>&lt; 120</code> characters to avoid unnecessary network round-trips</td><td style="text-align:left">Expected behavior — compression starts at 120+ chars</td></tr><tr><td style="text-align:left">Tool error response unchanged</td><td style="text-align:left">MCP <code>result.isError === true</code> bypasses compression intentionally</td><td style="text-align:left">Expected behavior — preserves full error diagnostics</td></tr><tr><td style="text-align:left"><code>pared: false</code> or <code>stats</code> not incrementing</td><td style="text-align:left">Missing/invalid <code>PARE_API_KEY</code>, exhausted free quota (<code>402</code>), or timeout exceeded</td><td style="text-align:left">Run <code>curl -H &quot;Authorization: Bearer $PARE_API_KEY&quot; https://api.paremcp.dev/v1/accounts/me</code> to verify key &amp; balance</td></tr><tr><td style="text-align:left">Payload returned verbatim with <code>200 OK</code></td><td style="text-align:left">Token-expansion guard triggered (payload was already denser than formatted output)</td><td style="text-align:left">Expected behavior — PareMCP never inflates token counts</td></tr><tr><td style="text-align:left"><code>413 payload_too_large</code></td><td style="text-align:left">Single tool output exceeded the <code>1 MiB</code> (<code>1,048,576</code> byte) cap</td><td style="text-align:left">Paginate or narrow the upstream query (<code>per_page</code>, <code>limit</code>, date range)</td></tr><tr><td style="text-align:left">Stage 2 always <code>DETERMINISTIC</code></td><td style="text-align:left">Missing <code>X-Agent-Intent</code>, payload <code>&lt; 1,500</code> bytes, HTML/text input, or daily miss cap reached</td><td style="text-align:left">Supply <code>intent</code> (or <code>--inject-intent</code>) on JSON payloads <code>&gt;= 1,500</code> bytes</td></tr></tbody></table></div>
+<h2 id="tuning-timeout">Tuning <code>--timeout</code><a class="heading-anchor" href="#tuning-timeout" aria-label="Link to Tuning --timeout">#</a></h2>
+<ul><li>Default timeout is <code>1500ms</code>.</li><li>Pure Stage 1 and Stage 2 cache <code>HIT</code> calls typically complete in <code>5–25ms</code> plus network RTT.</li><li>If you frequently trigger cold Stage 2 cache <code>MISS</code> mask syntheses on novel schemas (which take <code>250–900ms</code>), increasing <code>--timeout=2500</code> gives first-time misses headroom while still keeping fail-open protection tight.</li></ul>
+<h2 id="preserving-llm-prompt-prefix-caches">Preserving LLM Prompt-Prefix Caches<a class="heading-anchor" href="#preserving-llm-prompt-prefix-caches" aria-label="Link to Preserving LLM Prompt-Prefix Caches">#</a></h2>
+<p>Modern LLM APIs (Anthropic, OpenAI, Gemini) cache the prompt prefix including tool definitions (<code>tools/list</code>).</p>
+<ul><li><strong>Default (Recommended)</strong>: Leave <code>--inject-intent</code> <strong>off</strong>. <code>pare-mcp-proxy</code> leaves <code>tools/list</code> byte-for-byte identical, preserving 100% of prompt-cache hits while still giving you the full 70–90% Stage 1 deterministic token savings.</li><li><strong>When to enable <code>--inject-intent</code></strong>: Use it on high-bloat servers where you routinely need only 2–3 fields out of massive nested JSON objects and want Stage 2 intent projection.</li></ul>
+<h2 id="copy-paste-agent-instructions-agents-md-claude-md">Copy-Paste Agent Instructions (<code>AGENTS.md</code> / <code>CLAUDE.md</code>)<a class="heading-anchor" href="#copy-paste-agent-instructions-agents-md-claude-md" aria-label="Link to Copy-Paste Agent Instructions (AGENTS.md / CLAUDE.md)">#</a></h2>
+<p>Drop this concise block into any repository's <code>AGENTS.md</code> or <code>CLAUDE.md</code> so coding agents know how to integrate or query PareMCP with minimal tokens:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">markdown</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-markdown">## PareMCP Context Compression
+- Wrap noisy stdio MCP servers with `npx -y pare-mcp-proxy wrap -- &lt;cmd&gt; [args...]`.
+- For direct HTTP compression, POST raw JSON/HTML to `https://api.paremcp.dev/v1/pare` with `Authorization: Bearer $PARE_API_KEY`, `X-Pare-Tool`, and optional `X-Agent-Intent`.
+- Always send `X-Pare-Structured: true` when strict JSON output is required.
+- For autonomous no-account settlement, follow HTTP 402 (`x402` v2) using `PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` and cache `X-Pare-Session-Token` for 250 calls.
+- Machine-readable docs: https://paremcp.dev/llms.txt (index), https://paremcp.dev/llms-full.txt (full), https://paremcp.dev/openapi.json (API schema).</code></pre>
+</div>
+<h2 id="checking-account-status-staging-environment">Checking Account Status &amp; Staging Environment<a class="heading-anchor" href="#checking-account-status-staging-environment" aria-label="Link to Checking Account Status &amp; Staging Environment">#</a></h2>
+<p>Check remaining free calls and prepaid credits anytime:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">bash</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-bash">curl -sS https://api.paremcp.dev/v1/accounts/me \
+  -H &quot;Authorization: Bearer $PARE_API_KEY&quot;</code></pre>
+</div>
+<p>To test x402 flows on Base Sepolia testnet without spending mainnet USDC, point <code>--api-url</code> or <code>PARE_API_URL</code> to <code>https://api.dev.paremcp.dev</code>.</p>
+      </div>
+    </article>
+    
+    <nav class="docs-pagination" aria-label="Page navigation">
+      <a class="page-nav-card prev" href="/docs/security-privacy.html"><span class="page-nav-dir">&larr; Previous</span><span class="page-nav-title">Security &amp; Zero-Retention</span></a>
+      <div></div>
+    </nav>
+    </main>
+    <aside class="docs-toc" aria-label="On this page">
+          <div class="toc-title">On This Page</div>
+          <ul class="toc-list">
+            <li class="toc-item level-2"><a href="#why-wasn-t-my-tool-output-compressed">Why Wasn't My Tool Output Compressed?</a></li>
+            <li class="toc-item level-2"><a href="#tuning-timeout">Tuning --timeout</a></li>
+            <li class="toc-item level-2"><a href="#preserving-llm-prompt-prefix-caches">Preserving LLM Prompt-Prefix Caches</a></li>
+            <li class="toc-item level-2"><a href="#copy-paste-agent-instructions-agents-md-claude-md">Copy-Paste Agent Instructions (AGENTS.md / CLAUDE.md)</a></li>
+            <li class="toc-item level-2"><a href="#checking-account-status-staging-environment">Checking Account Status &amp; Staging Environment</a></li>
+          </ul>
+        </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 PareMCP &middot; Docs generated cleanly in HTML &amp; Markdown for humans and autonomous agents.</span>
+      <div class="footer-links">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/openapi.json">OpenAPI</a>
+        <a href="/privacy.html">Zero-Retention</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://github.com/paremcp/pare-mcp/tree/main/docs/pages" target="_blank" rel="noopener">Edit Docs on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-backdrop" id="search-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <span class="search-kbd">/</span>
+        <input class="search-input" id="search-input" type="search" placeholder="Search CLI flags, HTTP headers, x402, LangGraph..." autocomplete="off" />
+        <span class="search-kbd">ESC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-foot">
+        <span>↑↓ Navigate &middot; ↵ Open</span>
+        <span>Agent index: /llms.txt</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs.js"></script>
+</body>
+</html>

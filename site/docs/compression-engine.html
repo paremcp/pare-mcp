@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compression Engine — PareMCP Docs</title>
+  <meta name="description" content="How PareMCP's two-stage deterministic pruner and schema-cached field projector achieve 70-90% token cuts in under 25ms." />
+  <link rel="canonical" href="https://paremcp.dev/docs/compression-engine.html" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Raw Markdown" href="/docs/compression-engine.md" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/docs.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-actions">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
+        <a class="brand" href="/">
+          <span class="brand-mark">P/</span>
+          <span>PareMCP</span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/#playground">Playground</a>
+        <a href="/#benchmarks">Benchmarks</a>
+        <a class="active" href="/docs/index.html">Docs</a>
+        <a href="/#pricing">Pricing</a>
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <span class="search-label">Search docs</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+        <a class="nav-cta" href="https://github.com/paremcp/pare-mcp" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation sections">
+      <div class="sidebar-group">
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/index.html">Documentation Home</a></li>
+        </ul>
+      </div>
+      
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Getting Started</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/quickstart.html">Quickstart</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Clients</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/cli-and-proxy.html">CLI &amp; Stdio Proxy</a></li>
+          <li><a class="sidebar-link" href="/docs/sdk-and-frameworks.html">SDKs &amp; Agent Frameworks</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">API Reference</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/http-api.html">HTTP API Reference</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Autonomous Agents</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/x402-autonomous.html">Autonomous Agents (x402)</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Deep Dive</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="/docs/compression-engine.html">Compression Engine</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Trust &amp; Operations</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/security-privacy.html">Security &amp; Zero-Retention</a></li>
+          <li><a class="sidebar-link" href="/docs/troubleshooting.html">Troubleshooting &amp; Agent Recipes</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-agent-box">
+        <div class="sidebar-agent-title">For AI Agents</div>
+        <div class="sidebar-agent-links">
+          <a href="/llms.txt"><span>/llms.txt</span><span class="badge">INDEX</span></a>
+          <a href="/llms-full.txt"><span>/llms-full.txt</span><span class="badge">FULL</span></a>
+          <a href="/openapi.json"><span>/openapi.json</span><span class="badge">SPEC</span></a>
+        </div>
+      </div>
+    </aside>
+    <main class="docs-main">
+      
+    <div class="docs-breadcrumb-bar">
+      <div class="docs-breadcrumb">
+        <a href="/docs/index.html">Docs</a>
+        <span>/</span>
+        <span>Deep Dive</span>
+        <span>/</span>
+        <span class="current">Compression Engine</span>
+      </div>
+      <div class="agent-page-actions">
+        <button class="doc-action-btn" id="copy-markdown-btn" type="button" data-md-url="/docs/compression-engine.md">Copy Markdown</button>
+        <a class="doc-action-btn" href="/docs/compression-engine.md">Raw .md</a>
+      </div>
+    </div>
+    <article class="docs-article">
+      <header class="docs-article-header">
+        <h1>Compression Engine</h1>
+        <p class="docs-article-lead">How PareMCP's two-stage deterministic pruner and schema-cached field projector achieve 70-90% token cuts in under 25ms.</p>
+      </header>
+      <div class="docs-content">
+        <p>PareMCP uses a <strong>two-stage architecture</strong> engineered to deliver high compression ratios at single-digit millisecond latency without ever putting customer data inside an LLM prompt.</p>
+<h2 id="stage-1-deterministic-structural-pruner-6ms-median">Stage 1: Deterministic Structural Pruner (~6ms Median)<a class="heading-anchor" href="#stage-1-deterministic-structural-pruner-6ms-median" aria-label="Link to Stage 1: Deterministic Structural Pruner (~6ms Median)">#</a></h2>
+<p>Every request first passes through Stage 1 — pure deterministic code with zero LLM calls:</p>
+<ol><li><strong>JSON Noise-Key Pruning</strong>: Strips universal API boilerplate keys (<code>_links</code>, <code>_expandable</code>, <code>node_id</code>, <code>etag</code>, <code>gravatar_id</code>, <code>avatar_url</code>, <code>avatarUrls</code>, <code>iconUrl</code>, <code>followers_url</code>, <code>following_url</code>, <code>gists_url</code>, <code>statuses_url</code>, <code>commits_url</code>, <code>site_admin</code>, <code>accountType</code>, <code>self</code>, etc.).</li><li><strong>Intent-Aware Key Protection</strong>: Any field name mentioned in <code>X-Agent-Intent</code> (for example, <code>diff_url</code> or <code>avatar_url</code>) is <strong>automatically exempted</strong> from default noise pruning so requested fields are never dropped.</li><li><strong>Null &amp; Empty Elision</strong>: Drops <code>null</code> fields, empty strings <code>&quot;&quot;</code>, empty arrays <code>[]</code>, and empty objects <code>{}</code> recursively while preserving meaningful <code>0</code> and <code>false</code> values where relevant.</li><li><strong>Nested-Envelope Tabular Key-Hoisting</strong>: Detects repeated homogeneous arrays (even inside envelopes like Jira's <code>issues[]</code>, Confluence's <code>results[]</code>, or Stripe's <code>data[]</code>) and hoists repeated keys into a single header row in <code>compact</code> format.</li><li><strong>Malformed-JSON Recovery</strong>: Handles truncated or lightly malformed JSON tool responses gracefully instead of crashing.</li><li><strong>HTML-to-Markdown Distillation</strong>: Strips <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;svg&gt;</code>, navigation chrome, and boilerplate attributes from HTML payloads (such as Playwright snapshots) and emits dense Markdown.</li></ol>
+<h3 id="output-formats-x-pare-format">Output Formats (<code>X-Pare-Format</code>)<a class="heading-anchor" href="#output-formats-x-pare-format" aria-label="Link to Output Formats (X-Pare-Format)">#</a></h3>
+<div class="doc-table-wrap"><table><thead><tr><th style="text-align:left">Format</th><th style="text-align:left">Best For</th><th style="text-align:left">Example Behavior</th></tr></thead><tbody><tr><td style="text-align:left"><code>compact</code> (default)</td><td style="text-align:left">LLM text blocks (<code>content[].text</code>)</td><td style="text-align:left">Header-once tabular rows for arrays of objects; minimal punctuation; highest token reduction</td></tr><tr><td style="text-align:left"><code>json</code></td><td style="text-align:left">Programmatic consumers &amp; MCP <code>structuredContent</code></td><td style="text-align:left">Strictly valid minified pruned JSON (<code>Content-Type: application/json</code>)</td></tr><tr><td style="text-align:left"><code>markdown</code></td><td style="text-align:left">Human-readable reports &amp; HTML snapshots</td><td style="text-align:left">Clean Markdown tables and headings</td></tr></tbody></table></div>
+<aside class="doc-callout doc-callout-important"><div class="doc-callout-title">important</div><p>Setting <code>X-Pare-Structured: true</code> always forces <code>json</code> output regardless of <code>X-Pare-Format</code>. Both <code>pare-mcp-proxy</code> clients set this automatically whenever an MCP tool returns <code>structuredContent</code>.</p></aside>
+<hr />
+<h2 id="stage-2-anonymized-schema-cache-intent-projection">Stage 2: Anonymized Schema Cache &amp; Intent Projection<a class="heading-anchor" href="#stage-2-anonymized-schema-cache-intent-projection" aria-label="Link to Stage 2: Anonymized Schema Cache &amp; Intent Projection">#</a></h2>
+<p>When <strong>all</strong> of the following hold on a JSON payload:</p>
+<ul><li><code>X-Agent-Intent</code> is provided,</li><li>Payload size is at least <code>1,500</code> bytes, and</li><li>The anonymized key-tree fits within <code>4,096</code> bytes,</li></ul>
+<p>PareMCP computes a deterministic cache key from <code>(X-Pare-Tool, anonymized_shape_hash, normalized_intent)</code> and checks its global JMESPath mask cache:</p>
+<div class="doc-table-wrap"><table><thead><tr><th style="text-align:left"><code>X-Pare-Cache-Status</code></th><th style="text-align:left">What Happened</th><th style="text-align:left">Typical Latency</th></tr></thead><tbody><tr><td style="text-align:left"><code>DETERMINISTIC</code></td><td style="text-align:left">Stage 1 only (no intent, payload <code>&lt; 1,500</code> bytes, HTML/text, or quota/timeout fallback)</td><td style="text-align:left"><code>4–12 ms</code></td></tr><tr><td style="text-align:left"><code>HIT</code></td><td style="text-align:left">Cached JMESPath projection mask applied directly in memory (zero LLM calls)</td><td style="text-align:left"><code>5–15 ms</code></td></tr><tr><td style="text-align:left"><code>MISS</code></td><td style="text-align:left">Cache miss: only the <strong>anonymized key-type tree</strong> (zero raw values) is sent to synthesize a reusable JMESPath mask, validated for size reduction, cached for 7 days, and applied</td><td style="text-align:left"><code>250–900 ms</code> (first call only)</td></tr></tbody></table></div>
+<h3 id="safety-guardrails-on-stage-2">Safety Guardrails on Stage 2<a class="heading-anchor" href="#safety-guardrails-on-stage-2" aria-label="Link to Safety Guardrails on Stage 2">#</a></h3>
+<ul><li><strong>Daily Synthesis Caps</strong>: <code>25</code> cache-miss syntheses/day on the free tier and <code>500</code>/day on paid credit accounts (cache <code>HIT</code>s are unlimited).</li><li><strong>Strict Validation</strong>: Synthesized masks are compiled, tested in memory, and <strong>rejected</strong> if invalid or if they fail to shrink the payload.</li><li><strong>Graceful Fallback</strong>: If synthesis times out (<code>1.5s</code> server budget) or daily miss quota is reached, the request still succeeds <code>200 OK</code> with Stage 1 deterministic output.</li><li><strong>Token-Expansion Guard</strong>: For <code>compact</code> and <code>markdown</code> outputs, if the formatted result ever exceeds the original <code>cl100k_base</code> token count, PareMCP returns the original payload untouched.</li></ul>
+<h2 id="reproducing-the-15-server-benchmarks">Reproducing the 15-Server Benchmarks<a class="heading-anchor" href="#reproducing-the-15-server-benchmarks" aria-label="Link to Reproducing the 15-Server Benchmarks">#</a></h2>
+<p>All published benchmark numbers (70.8% average token reduction, 6.18ms median latency across 15 popular MCP servers) are open source in <a href="https://github.com/paremcp/pare-mcp/tree/main/benchmarks" target="_blank" rel="noopener"><code>benchmarks/</code></a>:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">bash</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-bash">python3 benchmarks/run_benchmarks.py --api-url=https://api.paremcp.dev</code></pre>
+</div>
+      </div>
+    </article>
+    
+    <nav class="docs-pagination" aria-label="Page navigation">
+      <a class="page-nav-card prev" href="/docs/x402-autonomous.html"><span class="page-nav-dir">&larr; Previous</span><span class="page-nav-title">Autonomous Agents (x402)</span></a>
+      <a class="page-nav-card next" href="/docs/security-privacy.html"><span class="page-nav-dir">Next &rarr;</span><span class="page-nav-title">Security &amp; Zero-Retention</span></a>
+    </nav>
+    </main>
+    <aside class="docs-toc" aria-label="On this page">
+          <div class="toc-title">On This Page</div>
+          <ul class="toc-list">
+            <li class="toc-item level-2"><a href="#stage-1-deterministic-structural-pruner-6ms-median">Stage 1: Deterministic Structural Pruner (~6ms Median)</a></li>
+            <li class="toc-item level-3"><a href="#output-formats-x-pare-format">Output Formats (X-Pare-Format)</a></li>
+            <li class="toc-item level-2"><a href="#stage-2-anonymized-schema-cache-intent-projection">Stage 2: Anonymized Schema Cache &amp; Intent Projection</a></li>
+            <li class="toc-item level-3"><a href="#safety-guardrails-on-stage-2">Safety Guardrails on Stage 2</a></li>
+            <li class="toc-item level-2"><a href="#reproducing-the-15-server-benchmarks">Reproducing the 15-Server Benchmarks</a></li>
+          </ul>
+        </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 PareMCP &middot; Docs generated cleanly in HTML &amp; Markdown for humans and autonomous agents.</span>
+      <div class="footer-links">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/openapi.json">OpenAPI</a>
+        <a href="/privacy.html">Zero-Retention</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://github.com/paremcp/pare-mcp/tree/main/docs/pages" target="_blank" rel="noopener">Edit Docs on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-backdrop" id="search-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <span class="search-kbd">/</span>
+        <input class="search-input" id="search-input" type="search" placeholder="Search CLI flags, HTTP headers, x402, LangGraph..." autocomplete="off" />
+        <span class="search-kbd">ESC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-foot">
+        <span>↑↓ Navigate &middot; ↵ Open</span>
+        <span>Agent index: /llms.txt</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs.js"></script>
+</body>
+</html>

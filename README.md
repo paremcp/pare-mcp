@@ -81,12 +81,19 @@ Pure Stage 1 deterministic pruning (zero LLM calls, **100% key facts preserved**
 
 See the full reproducible table in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md).
 
+## Documentation & Agent Discovery
+
+- **Human Docs**: [paremcp.dev/docs](https://paremcp.dev/docs/index.html) (source Markdown in [`docs/pages/`](docs/pages))
+- **Agent Index (`llms.txt`)**: [paremcp.dev/llms.txt](https://paremcp.dev/llms.txt) and [paremcp.dev/llms-full.txt](https://paremcp.dev/llms-full.txt)
+- **OpenAPI 3.1 Spec**: [paremcp.dev/openapi.json](https://paremcp.dev/openapi.json)
+
 ## Packages & Assets
 
 - [`packages/mcp-ts`](packages/mcp-ts) — Primary TypeScript CLI (`npx -y pare-mcp-proxy`) and SDK (zero runtime dependencies, `< 150ms` cold start).
 - [`packages/mcp-py`](packages/mcp-py) — Lightweight Python CLI (`uvx pare-mcp-proxy`) and `@pare_tool` decorator (stdlib-only, zero runtime dependencies).
+- [`docs/pages/`](docs/pages) — Modular Markdown documentation compiled via `node scripts/build-docs.mjs` into HTML, raw `.md`, `/llms.txt`, `/llms-full.txt`, and `/openapi.json`.
 - [`benchmarks/`](benchmarks) — Reproducible 15-server MCP benchmark harness + terminal demo script.
-- [`site/`](site) — Static landing page, live interactive browser playground, Zero-Retention Privacy Policy, and Terms of Service for `paremcp.dev`.
+- [`site/`](site) — Static landing page, docs hub, live interactive browser playground, Zero-Retention Privacy Policy, and Terms of Service for `paremcp.dev`.
 - [`server.json`](server.json) — Official MCP Registry manifest.
 
 ## License

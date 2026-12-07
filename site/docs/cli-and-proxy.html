@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CLI &amp; Stdio Proxy — PareMCP Docs</title>
+  <meta name="description" content="Complete reference for pare-mcp-proxy (Node.js and Python), CLI commands, flags, environment variables, config discovery, and fail-open guarantees." />
+  <link rel="canonical" href="https://paremcp.dev/docs/cli-and-proxy.html" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Raw Markdown" href="/docs/cli-and-proxy.md" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/docs.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-actions">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
+        <a class="brand" href="/">
+          <span class="brand-mark">P/</span>
+          <span>PareMCP</span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/#playground">Playground</a>
+        <a href="/#benchmarks">Benchmarks</a>
+        <a class="active" href="/docs/index.html">Docs</a>
+        <a href="/#pricing">Pricing</a>
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <span class="search-label">Search docs</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+        <a class="nav-cta" href="https://github.com/paremcp/pare-mcp" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation sections">
+      <div class="sidebar-group">
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/index.html">Documentation Home</a></li>
+        </ul>
+      </div>
+      
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Getting Started</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/quickstart.html">Quickstart</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Clients</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="/docs/cli-and-proxy.html">CLI &amp; Stdio Proxy</a></li>
+          <li><a class="sidebar-link" href="/docs/sdk-and-frameworks.html">SDKs &amp; Agent Frameworks</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">API Reference</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/http-api.html">HTTP API Reference</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Autonomous Agents</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/x402-autonomous.html">Autonomous Agents (x402)</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Deep Dive</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/compression-engine.html">Compression Engine</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Trust &amp; Operations</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/security-privacy.html">Security &amp; Zero-Retention</a></li>
+          <li><a class="sidebar-link" href="/docs/troubleshooting.html">Troubleshooting &amp; Agent Recipes</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-agent-box">
+        <div class="sidebar-agent-title">For AI Agents</div>
+        <div class="sidebar-agent-links">
+          <a href="/llms.txt"><span>/llms.txt</span><span class="badge">INDEX</span></a>
+          <a href="/llms-full.txt"><span>/llms-full.txt</span><span class="badge">FULL</span></a>
+          <a href="/openapi.json"><span>/openapi.json</span><span class="badge">SPEC</span></a>
+        </div>
+      </div>
+    </aside>
+    <main class="docs-main">
+      
+    <div class="docs-breadcrumb-bar">
+      <div class="docs-breadcrumb">
+        <a href="/docs/index.html">Docs</a>
+        <span>/</span>
+        <span>Clients</span>
+        <span>/</span>
+        <span class="current">CLI &amp; Stdio Proxy</span>
+      </div>
+      <div class="agent-page-actions">
+        <button class="doc-action-btn" id="copy-markdown-btn" type="button" data-md-url="/docs/cli-and-proxy.md">Copy Markdown</button>
+        <a class="doc-action-btn" href="/docs/cli-and-proxy.md">Raw .md</a>
+      </div>
+    </div>
+    <article class="docs-article">
+      <header class="docs-article-header">
+        <h1>CLI &amp; Stdio Proxy</h1>
+        <p class="docs-article-lead">Complete reference for pare-mcp-proxy (Node.js and Python), CLI commands, flags, environment variables, config discovery, and fail-open guarantees.</p>
+      </header>
+      <div class="docs-content">
+        <p>Both <code>pare-mcp-proxy</code> clients (npm for Node.js <code>&gt;= 20</code> and PyPI for Python <code>&gt;= 3.11</code>) are <strong>zero-dependency, ~100–150 line transparent stdio proxies</strong>. They contain zero local pruning logic or tokenizers so <code>npx -y pare-mcp-proxy</code> cold-starts in <code>&lt; 150ms</code> and <code>uvx pare-mcp-proxy</code> installs in milliseconds.</p>
+<h2 id="commands">Commands<a class="heading-anchor" href="#commands" aria-label="Link to Commands">#</a></h2>
+<div class="doc-table-wrap"><table><thead><tr><th style="text-align:left">Command</th><th style="text-align:center">Node (<code>npx</code>)</th><th style="text-align:center">Python (<code>uvx</code>)</th><th style="text-align:left">Description</th></tr></thead><tbody><tr><td style="text-align:left"><code>wrap [flags] -- &lt;cmd&gt; [args...]</code></td><td style="text-align:center">Yes</td><td style="text-align:center">Yes</td><td style="text-align:left">Spawn an upstream stdio MCP server and pare <code>tools/call</code> responses</td></tr><tr><td style="text-align:left"><code>login &lt;api-key&gt; [--api-url=&lt;url&gt;]</code></td><td style="text-align:center">Yes</td><td style="text-align:center">—</td><td style="text-align:left">Persist credentials to <code>~/.paremcp/config.json</code> (<code>0600</code> permissions)</td></tr><tr><td style="text-align:left"><code>init [--config=&lt;path&gt;] [--server=&lt;name&gt;]</code></td><td style="text-align:center">Yes</td><td style="text-align:center">—</td><td style="text-align:left">Auto-wrap stdio MCP servers in discovered IDE configs (with <code>.pare.bak</code> backup)</td></tr><tr><td style="text-align:left"><code>unwrap [--config=&lt;path&gt;]</code></td><td style="text-align:center">Yes</td><td style="text-align:center">—</td><td style="text-align:left">Restore original <code>command</code> and <code>args</code> cleanly from wrapped MCP configs</td></tr><tr><td style="text-align:left"><code>stats</code></td><td style="text-align:center">Yes</td><td style="text-align:center">—</td><td style="text-align:left">Print cumulative pared calls, tokens saved, estimated USD saved, and cache hits</td></tr></tbody></table></div>
+<h2 id="wrap-flags"><code>wrap</code> Flags<a class="heading-anchor" href="#wrap-flags" aria-label="Link to wrap Flags">#</a></h2>
+<p>Pass flags <strong>before</strong> the <code>--</code> separator so they are parsed by <code>pare-mcp-proxy</code> rather than forwarded to the upstream MCP server:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">bash</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-bash">npx -y pare-mcp-proxy wrap \
+  --format=compact \
+  --timeout=1500 \
+  --inject-intent \
+  -- npx -y @modelcontextprotocol/server-github</code></pre>
+</div>
+<div class="doc-table-wrap"><table><thead><tr><th style="text-align:left">Flag</th><th style="text-align:left">Values</th><th style="text-align:left">Default</th><th style="text-align:left">Behavior</th></tr></thead><tbody><tr><td style="text-align:left"><code>--format=&lt;fmt&gt;</code></td><td style="text-align:left"><code>compact</code>, <code>json</code>, <code>markdown</code></td><td style="text-align:left">Auto-adaptive (<code>compact</code> for text blocks, <code>json</code> for <code>structuredContent</code>)</td><td style="text-align:left">Sets <code>X-Pare-Format</code> on outbound <code>/v1/pare</code> requests</td></tr><tr><td style="text-align:left"><code>--inject-intent</code></td><td style="text-align:left">boolean flag</td><td style="text-align:left"><code>false</code></td><td style="text-align:left">Adds optional <code>_pare_intent</code> string property to every tool's <code>inputSchema</code> in <code>tools/list</code></td></tr><tr><td style="text-align:left"><code>--timeout=&lt;ms&gt;</code></td><td style="text-align:left">positive integer (ms)</td><td style="text-align:left"><code>1500</code></td><td style="text-align:left">Strict fail-open abort timeout per <code>/v1/pare</code> call</td></tr><tr><td style="text-align:left"><code>--api-url=&lt;url&gt;</code></td><td style="text-align:left">HTTPS/HTTP base URL</td><td style="text-align:left"><code>https://api.paremcp.dev</code></td><td style="text-align:left">Override API base URL (e.g., staging <code>https://api.dev.paremcp.dev</code> or local dev server)</td></tr></tbody></table></div>
+<aside class="doc-callout doc-callout-note"><div class="doc-callout-title">note</div><p>The Python CLI (<code>uvx pare-mcp-proxy wrap</code>) accepts the exact same <code>--format=</code>, <code>--inject-intent</code>, <code>--timeout=</code> (in milliseconds), and <code>--api-url=</code> flags.</p></aside>
+<h2 id="environment-variables-local-files">Environment Variables &amp; Local Files<a class="heading-anchor" href="#environment-variables-local-files" aria-label="Link to Environment Variables &amp; Local Files">#</a></h2>
+<p>Precedence order for authentication and endpoint resolution:</p>
+<ol><li>Explicit CLI flag (<code>--api-url=...</code>)</li><li>Process environment variables</li><li>Saved config in <code>$PARE_HOME/config.json</code> (defaults to <code>~/.paremcp/config.json</code>, Node CLI)</li></ol>
+<div class="doc-table-wrap"><table><thead><tr><th style="text-align:left">Variable</th><th style="text-align:left">Purpose</th><th style="text-align:left">Default</th></tr></thead><tbody><tr><td style="text-align:left"><code>PARE_API_KEY</code></td><td style="text-align:left">Bearer API key (<code>pare_live_...</code> or <code>pare_x402_...</code> session token)</td><td style="text-align:left">Value from <code>~/.paremcp/config.json</code></td></tr><tr><td style="text-align:left"><code>PARE_API_URL</code></td><td style="text-align:left">Base URL for PareMCP API</td><td style="text-align:left"><code>https://api.paremcp.dev</code></td></tr><tr><td style="text-align:left"><code>PARE_PAYMENT_SIGNATURE</code></td><td style="text-align:left">Base64-encoded x402 v2 <code>PAYMENT-SIGNATURE</code> header for headless payment</td><td style="text-align:left">Unset</td></tr><tr><td style="text-align:left"><code>PARE_HOME</code></td><td style="text-align:left">Directory storing <code>config.json</code> and <code>stats.json</code> (Node CLI)</td><td style="text-align:left"><code>~/.paremcp</code></td></tr></tbody></table></div>
+<h3 id="auto-discovered-ide-configs-init-unwrap">Auto-Discovered IDE Configs (<code>init</code> / <code>unwrap</code>)<a class="heading-anchor" href="#auto-discovered-ide-configs-init-unwrap" aria-label="Link to Auto-Discovered IDE Configs (init / unwrap)">#</a></h3>
+<p>When <code>--config=&lt;path&gt;</code> is omitted, <code>pare-mcp-proxy init</code> scans these standard MCP config locations:</p>
+<ul><li><code>~/.claude.json</code> (Claude Code)</li><li><code>~/.cursor/mcp.json</code> (Cursor)</li><li><code>~/.codeium/windsurf/mcp_config.json</code> (Windsurf)</li><li><code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (Claude Desktop, macOS)</li><li><code>~/.config/Claude/claude_desktop_config.json</code> (Claude Desktop, Linux)</li></ul>
+<p>Filter to specific servers with repeatable <code>--server=&lt;name&gt;</code> flags:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">bash</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-bash">npx -y pare-mcp-proxy init --server=github --server=jira</code></pre>
+</div>
+<h2 id="protocol-safety-guarantees">Protocol &amp; Safety Guarantees<a class="heading-anchor" href="#protocol-safety-guarantees" aria-label="Link to Protocol &amp; Safety Guarantees">#</a></h2>
+<h3 id="1-strict-fail-open-contract">1. Strict Fail-Open Contract<a class="heading-anchor" href="#1-strict-fail-open-contract" aria-label="Link to 1. Strict Fail-Open Contract">#</a></h3>
+<p>If <code>api.paremcp.dev</code> times out (<code>1500ms</code> default), encounters a network error, or returns any non-<code>200</code> status (<code>401</code>, <code>402</code>, <code>413</code>, <code>429</code>, <code>5xx</code>), <code>pare-mcp-proxy</code> returns the <strong>untouched upstream tool output</strong>. Your agent workflow never fails because of compression.</p>
+<h3 id="2-short-payload-error-bypass">2. Short-Payload &amp; Error Bypass<a class="heading-anchor" href="#2-short-payload-error-bypass" aria-label="Link to 2. Short-Payload &amp; Error Bypass">#</a></h3>
+<ul><li>Payloads shorter than <strong>120 characters</strong> are returned immediately without a network call.</li><li>MCP tool responses with <code>&quot;isError&quot;: true</code> are passed through unmodified so stack traces and error messages stay intact.</li></ul>
+<h3 id="3-prompt-cache-preservation-tools-list">3. Prompt-Cache Preservation (<code>tools/list</code>)<a class="heading-anchor" href="#3-prompt-cache-preservation-tools-list" aria-label="Link to 3. Prompt-Cache Preservation (tools/list)">#</a></h3>
+<p>By default, <code>pare-mcp-proxy</code> passes <code>tools/list</code> responses through <strong>byte-for-byte unchanged</strong>. Modifying tool schemas invalidates LLM provider prompt-prefix caches, so <code>_pare_intent</code> injection is strictly opt-in via <code>--inject-intent</code>.</p>
+<p>When <code>--inject-intent</code> is enabled:</p>
+<ol><li><code>pare-mcp-proxy</code> appends <code>_pare_intent</code> (<code>type: &quot;string&quot;</code>) to each tool's <code>inputSchema.properties</code>.</li><li>On <code>tools/call</code>, <code>pare-mcp-proxy</code> extracts <code>_pare_intent</code> into the <code>X-Agent-Intent</code> HTTP header and <strong>strips <code>_pare_intent</code> from <code>params.arguments</code></strong> before forwarding the JSON-RPC message to the upstream MCP server (so strict upstream schemas never reject unknown parameters).</li></ol>
+<h3 id="4-mcp-structuredcontent-safety">4. MCP <code>structuredContent</code> Safety<a class="heading-anchor" href="#4-mcp-structuredcontent-safety" aria-label="Link to 4. MCP structuredContent Safety">#</a></h3>
+<p>When an upstream MCP tool returns <code>result.structuredContent</code>, the proxy sends <code>X-Pare-Structured: true</code>, forcing <code>api.paremcp.dev</code> to emit strictly valid JSON. The proxy parses the response with <code>JSON.parse()</code> / <code>json.loads()</code> and fails open to the original <code>structuredContent</code> if parsing ever fails.</p>
+      </div>
+    </article>
+    
+    <nav class="docs-pagination" aria-label="Page navigation">
+      <a class="page-nav-card prev" href="/docs/quickstart.html"><span class="page-nav-dir">&larr; Previous</span><span class="page-nav-title">Quickstart</span></a>
+      <a class="page-nav-card next" href="/docs/sdk-and-frameworks.html"><span class="page-nav-dir">Next &rarr;</span><span class="page-nav-title">SDKs &amp; Agent Frameworks</span></a>
+    </nav>
+    </main>
+    <aside class="docs-toc" aria-label="On this page">
+          <div class="toc-title">On This Page</div>
+          <ul class="toc-list">
+            <li class="toc-item level-2"><a href="#commands">Commands</a></li>
+            <li class="toc-item level-2"><a href="#wrap-flags">wrap Flags</a></li>
+            <li class="toc-item level-2"><a href="#environment-variables-local-files">Environment Variables &amp; Local Files</a></li>
+            <li class="toc-item level-3"><a href="#auto-discovered-ide-configs-init-unwrap">Auto-Discovered IDE Configs (init / unwrap)</a></li>
+            <li class="toc-item level-2"><a href="#protocol-safety-guarantees">Protocol &amp; Safety Guarantees</a></li>
+            <li class="toc-item level-3"><a href="#1-strict-fail-open-contract">1. Strict Fail-Open Contract</a></li>
+            <li class="toc-item level-3"><a href="#2-short-payload-error-bypass">2. Short-Payload &amp; Error Bypass</a></li>
+            <li class="toc-item level-3"><a href="#3-prompt-cache-preservation-tools-list">3. Prompt-Cache Preservation (tools/list)</a></li>
+            <li class="toc-item level-3"><a href="#4-mcp-structuredcontent-safety">4. MCP structuredContent Safety</a></li>
+          </ul>
+        </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 PareMCP &middot; Docs generated cleanly in HTML &amp; Markdown for humans and autonomous agents.</span>
+      <div class="footer-links">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/openapi.json">OpenAPI</a>
+        <a href="/privacy.html">Zero-Retention</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://github.com/paremcp/pare-mcp/tree/main/docs/pages" target="_blank" rel="noopener">Edit Docs on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-backdrop" id="search-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <span class="search-kbd">/</span>
+        <input class="search-input" id="search-input" type="search" placeholder="Search CLI flags, HTTP headers, x402, LangGraph..." autocomplete="off" />
+        <span class="search-kbd">ESC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-foot">
+        <span>↑↓ Navigate &middot; ↵ Open</span>
+        <span>Agent index: /llms.txt</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs.js"></script>
+</body>
+</html>

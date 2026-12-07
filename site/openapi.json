@@ -1,0 +1,720 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PareMCP Compression & Billing API",
+    "version": "0.1.1",
+    "summary": "Stateless, zero-retention MCP & agent tool-output compression engine with sub-penny metering and HTTP 402 (x402 v2) autonomous settlement.",
+    "description": "Cut bloated JSON, HTML, and REST tool outputs by 70-90% in <25ms before they hit your LLM context window. All payloads are processed strictly in memory with zero retention.",
+    "license": {
+      "name": "MIT (Client Wrappers)",
+      "url": "https://github.com/paremcp/pare-mcp/blob/main/LICENSE"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.paremcp.dev",
+      "description": "Production (AWS us-east-1, Base mainnet eip155:8453 for x402)"
+    },
+    {
+      "url": "https://api.dev.paremcp.dev",
+      "description": "Development / Sandbox (AWS us-east-1, Base Sepolia eip155:84532 for x402)"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Developer API key (`pare_live_...`) or x402 micro-session token (`pare_x402_...`)."
+      },
+      "X402PaymentSignature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "PAYMENT-SIGNATURE",
+        "description": "Base64-encoded x402 v2 signed EIP-3009 USDC authorization ($0.05 = 250 calls)."
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "HealthResponse": {
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version",
+          "env",
+          "region"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "ok"
+          },
+          "service": {
+            "type": "string",
+            "example": "pare-engine"
+          },
+          "version": {
+            "type": "string",
+            "example": "0.1.0"
+          },
+          "env": {
+            "type": "string",
+            "example": "prod"
+          },
+          "region": {
+            "type": "string",
+            "example": "us-east-1"
+          }
+        }
+      },
+      "PareEnvelopeRequest": {
+        "type": "object",
+        "required": [
+          "payload"
+        ],
+        "properties": {
+          "payload": {
+            "description": "Raw JSON object/array or string payload to compress."
+          },
+          "tool": {
+            "type": "string",
+            "example": "github:list_pull_requests"
+          },
+          "intent": {
+            "type": "string",
+            "example": "open PR numbers, titles, and authors"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "compact",
+              "json",
+              "markdown"
+            ]
+          },
+          "structured": {
+            "type": "boolean"
+          },
+          "content_type": {
+            "type": "string",
+            "default": "application/json"
+          }
+        }
+      },
+      "SignupRequest": {
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "dev@example.com"
+          }
+        }
+      },
+      "SignupResponse": {
+        "type": "object",
+        "required": [
+          "account_id",
+          "api_key",
+          "free_monthly_calls",
+          "note"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "example": "acct_8f3a1c2d9e4b7a10"
+          },
+          "api_key": {
+            "type": "string",
+            "example": "pare_live_..."
+          },
+          "free_monthly_calls": {
+            "type": "integer",
+            "example": 2500
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "AccountStatusResponse": {
+        "type": "object",
+        "required": [
+          "account_id",
+          "free_calls_used",
+          "free_monthly_calls",
+          "free_calls_remaining",
+          "credit_balance_usd",
+          "paid_calls_remaining"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "string"
+          },
+          "free_calls_used": {
+            "type": "integer"
+          },
+          "free_monthly_calls": {
+            "type": "integer"
+          },
+          "free_calls_remaining": {
+            "type": "integer"
+          },
+          "credit_balance_usd": {
+            "type": "number"
+          },
+          "paid_calls_remaining": {
+            "type": "integer"
+          }
+        }
+      },
+      "CheckoutRequest": {
+        "type": "object",
+        "required": [
+          "pack"
+        ],
+        "properties": {
+          "pack": {
+            "type": "string",
+            "enum": [
+              "5",
+              "25",
+              "100"
+            ],
+            "description": "Prepaid USD credit pack: 5 (25k calls), 25 (125k calls), or 100 (500k calls)."
+          }
+        }
+      },
+      "CheckoutResponse": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "checkout_url",
+          "amount_cents"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "checkout_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "example": 500
+          }
+        }
+      },
+      "X402SessionResponse": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "token",
+          "calls_remaining",
+          "expires_at",
+          "transaction",
+          "network",
+          "payer"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string",
+            "example": "pare_x402_..."
+          },
+          "calls_remaining": {
+            "type": "integer",
+            "example": 250
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix epoch seconds (24h TTL)."
+          },
+          "transaction": {
+            "type": "string",
+            "description": "Settled Base transaction hash."
+          },
+          "network": {
+            "type": "string",
+            "example": "eip155:8453"
+          },
+          "payer": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Service health check",
+        "responses": {
+          "200": {
+            "description": "Service is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pare": {
+      "post": {
+        "operationId": "parePayload",
+        "summary": "Compress a raw tool output payload (JSON, HTML, or text)",
+        "description": "Prunes redundant metadata in memory with zero retention. Enforces a 1 MiB (1,048,576 bytes) cap before billing.",
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "X402PaymentSignature": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Pare-Tool",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Source MCP tool identifier for Stage 2 schema cache scoping."
+          },
+          {
+            "name": "X-Agent-Intent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional field focus hint (alias: X-Pare-Intent). Preserves referenced keys in Stage 1 and enables Stage 2 projection."
+          },
+          {
+            "name": "X-Pare-Format",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "compact",
+                "json",
+                "markdown"
+              ]
+            },
+            "description": "Output serialization format (defaults to compact)."
+          },
+          {
+            "name": "X-Pare-Structured",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Set true to force strictly valid JSON output (overrides X-Pare-Format)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "Raw JSON payload to compress."
+              }
+            },
+            "text/html": {
+              "schema": {
+                "type": "string",
+                "description": "Raw HTML payload to distill into Markdown."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string",
+                "description": "Raw text payload."
+              }
+            },
+            "application/vnd.pare.envelope+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PareEnvelopeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Compressed payload",
+            "headers": {
+              "X-Pare-Tokens-Original": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Pare-Tokens-Returned": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Pare-Saved-Pct": {
+                "schema": {
+                  "type": "string",
+                  "example": "90.3%"
+                }
+              },
+              "X-Pare-Est-Savings-USD": {
+                "schema": {
+                  "type": "string",
+                  "example": "$0.047490"
+                }
+              },
+              "X-Pare-Cache-Status": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "DETERMINISTIC",
+                    "HIT",
+                    "MISS"
+                  ]
+                }
+              },
+              "X-Pare-Latency-Ms": {
+                "schema": {
+                  "type": "string",
+                  "example": "6.42"
+                }
+              },
+              "X-Pare-Format-Used": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "compact",
+                    "json",
+                    "markdown"
+                  ]
+                }
+              },
+              "X-Pare-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pare-Session-Token": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Present when minting a new x402 session inline."
+              },
+              "X-Pare-Session-Calls-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Present on x402 micro-session requests."
+              },
+              "PAYMENT-RESPONSE": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64-encoded x402 v2 settlement receipt."
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Empty payload or malformed JSON envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required (includes Base64 PAYMENT-REQUIRED x402 v2 challenge header)",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload exceeds 1 MiB limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/accounts/signup": {
+      "post": {
+        "operationId": "signupAccount",
+        "summary": "Create a free developer account (2,500 calls/month)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignupRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "API key issued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignupResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid email address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Account already exists for canonical email",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/accounts/me": {
+      "get": {
+        "operationId": "getAccountStatus",
+        "summary": "Inspect free-tier usage and prepaid credit balance",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current usage and balance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountStatusResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billing/checkout": {
+      "post": {
+        "operationId": "createCheckoutSession",
+        "summary": "Create a Stripe Checkout Session for prepaid credits ($5, $25, or $100)",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Checkout session URL created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid pack or malformed JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream Stripe API error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stripe billing disabled in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billing/x402-session": {
+      "post": {
+        "operationId": "mintX402Session",
+        "summary": "Mint a 250-call x402 micro-session bearer token ($0.05 USDC on Base)",
+        "security": [
+          {
+            "X402PaymentSignature": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Session minted and on-chain payment settled",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402SessionResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Missing or invalid PAYMENT-SIGNATURE (includes PAYMENT-REQUIRED challenge header)",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "x402 billing not configured in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

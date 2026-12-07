@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SDKs &amp; Agent Frameworks — PareMCP Docs</title>
+  <meta name="description" content="Embed PareMCP directly into TypeScript, Python, LangGraph, CrewAI, and PydanticAI tool pipelines with zero runtime dependencies." />
+  <link rel="canonical" href="https://paremcp.dev/docs/sdk-and-frameworks.html" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Raw Markdown" href="/docs/sdk-and-frameworks.md" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/docs.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-actions">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
+        <a class="brand" href="/">
+          <span class="brand-mark">P/</span>
+          <span>PareMCP</span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/#playground">Playground</a>
+        <a href="/#benchmarks">Benchmarks</a>
+        <a class="active" href="/docs/index.html">Docs</a>
+        <a href="/#pricing">Pricing</a>
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <span class="search-label">Search docs</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+        <a class="nav-cta" href="https://github.com/paremcp/pare-mcp" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation sections">
+      <div class="sidebar-group">
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/index.html">Documentation Home</a></li>
+        </ul>
+      </div>
+      
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Getting Started</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/quickstart.html">Quickstart</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Clients</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/cli-and-proxy.html">CLI &amp; Stdio Proxy</a></li>
+          <li><a class="sidebar-link active" href="/docs/sdk-and-frameworks.html">SDKs &amp; Agent Frameworks</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">API Reference</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/http-api.html">HTTP API Reference</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Autonomous Agents</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/x402-autonomous.html">Autonomous Agents (x402)</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Deep Dive</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/compression-engine.html">Compression Engine</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Trust &amp; Operations</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/security-privacy.html">Security &amp; Zero-Retention</a></li>
+          <li><a class="sidebar-link" href="/docs/troubleshooting.html">Troubleshooting &amp; Agent Recipes</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-agent-box">
+        <div class="sidebar-agent-title">For AI Agents</div>
+        <div class="sidebar-agent-links">
+          <a href="/llms.txt"><span>/llms.txt</span><span class="badge">INDEX</span></a>
+          <a href="/llms-full.txt"><span>/llms-full.txt</span><span class="badge">FULL</span></a>
+          <a href="/openapi.json"><span>/openapi.json</span><span class="badge">SPEC</span></a>
+        </div>
+      </div>
+    </aside>
+    <main class="docs-main">
+      
+    <div class="docs-breadcrumb-bar">
+      <div class="docs-breadcrumb">
+        <a href="/docs/index.html">Docs</a>
+        <span>/</span>
+        <span>Clients</span>
+        <span>/</span>
+        <span class="current">SDKs &amp; Agent Frameworks</span>
+      </div>
+      <div class="agent-page-actions">
+        <button class="doc-action-btn" id="copy-markdown-btn" type="button" data-md-url="/docs/sdk-and-frameworks.md">Copy Markdown</button>
+        <a class="doc-action-btn" href="/docs/sdk-and-frameworks.md">Raw .md</a>
+      </div>
+    </div>
+    <article class="docs-article">
+      <header class="docs-article-header">
+        <h1>SDKs &amp; Agent Frameworks</h1>
+        <p class="docs-article-lead">Embed PareMCP directly into TypeScript, Python, LangGraph, CrewAI, and PydanticAI tool pipelines with zero runtime dependencies.</p>
+      </header>
+      <div class="docs-content">
+        <p>If your agent calls REST APIs, databases, or custom Python/TypeScript functions directly (outside stdio MCP), import the zero-dependency client SDKs from <code>pare-mcp-proxy</code>.</p>
+<h2 id="typescript-node-js-sdk">TypeScript / Node.js SDK<a class="heading-anchor" href="#typescript-node-js-sdk" aria-label="Link to TypeScript / Node.js SDK">#</a></h2>
+<p>Install <code>pare-mcp-proxy</code> (Node <code>&gt;= 20</code>, ESM, zero runtime dependencies):</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">bash</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-bash">npm install pare-mcp-proxy</code></pre>
+</div>
+<h3 id="parepayload-payload-options"><code>parePayload(payload, options?)</code><a class="heading-anchor" href="#parepayload-payload-options" aria-label="Link to parePayload(payload, options?)">#</a></h3>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">ts</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-ts">import { parePayload } from &quot;pare-mcp-proxy&quot;;
+
+const rawJson = await fetchGithubPullRequests(&quot;paremcp/pare-mcp&quot;);
+
+const result = await parePayload(rawJson, {
+  tool: &quot;github:list_pull_requests&quot;,
+  intent: &quot;open PR numbers, titles, authors, and html_url&quot;,
+  format: &quot;compact&quot;,
+  timeoutMs: 1500,
+});
+
+console.log(result.text); // Compressed payload (or original rawJson on fail-open)
+if (result.pared &amp;&amp; result.stats) {
+  console.log(
+    `Saved ${result.stats.savedPct}% (${result.stats.tokensOriginal} -&gt; ${result.stats.tokensReturned} tokens)`
+  );
+}</code></pre>
+</div>
+<h4 id="pareoptions"><code>PareOptions</code></h4>
+<div class="doc-table-wrap"><table><thead><tr><th style="text-align:left">Option</th><th style="text-align:left">Type</th><th style="text-align:left">Default</th><th style="text-align:left">Description</th></tr></thead><tbody><tr><td style="text-align:left"><code>apiKey</code></td><td style="text-align:left"><code>string</code></td><td style="text-align:left"><code>process.env.PARE_API_KEY</code></td><td style="text-align:left">Bearer key (<code>pare_live_...</code> or <code>pare_x402_...</code>)</td></tr><tr><td style="text-align:left"><code>apiUrl</code></td><td style="text-align:left"><code>string</code></td><td style="text-align:left"><code>process.env.PARE_API_URL</code> or <code>https://api.paremcp.dev</code></td><td style="text-align:left">API base URL</td></tr><tr><td style="text-align:left"><code>paymentSignature</code></td><td style="text-align:left"><code>string</code></td><td style="text-align:left"><code>process.env.PARE_PAYMENT_SIGNATURE</code></td><td style="text-align:left">Optional x402 v2 payment proof</td></tr><tr><td style="text-align:left"><code>tool</code></td><td style="text-align:left"><code>string</code></td><td style="text-align:left">—</td><td style="text-align:left">Source tool identifier (<code>X-Pare-Tool</code>) for schema cache scoping</td></tr><tr><td style="text-align:left"><code>intent</code></td><td style="text-align:left"><code>string</code></td><td style="text-align:left">—</td><td style="text-align:left">Natural-language field focus hint (<code>X-Agent-Intent</code>)</td></tr><tr><td style="text-align:left"><code>format</code></td><td style="text-align:left"><code>&quot;compact&quot; | &quot;json&quot; | &quot;markdown&quot;</code></td><td style="text-align:left">Server auto-adaptive</td><td style="text-align:left">Desired output format (<code>X-Pare-Format</code>)</td></tr><tr><td style="text-align:left"><code>structured</code></td><td style="text-align:left"><code>boolean</code></td><td style="text-align:left"><code>false</code></td><td style="text-align:left">Forces strictly valid JSON (<code>X-Pare-Structured: true</code>)</td></tr><tr><td style="text-align:left"><code>contentType</code></td><td style="text-align:left"><code>string</code></td><td style="text-align:left"><code>&quot;application/json&quot;</code></td><td style="text-align:left">Request <code>Content-Type</code> (<code>text/html</code>, <code>text/plain</code>, etc.)</td></tr><tr><td style="text-align:left"><code>timeoutMs</code></td><td style="text-align:left"><code>number</code></td><td style="text-align:left"><code>1500</code></td><td style="text-align:left">Fail-open abort timeout in milliseconds</td></tr></tbody></table></div>
+<h4 id="pareresponse"><code>PareResponse</code></h4>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">ts</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-ts">export interface PareResponse {
+  text: string;           // Pared output, or untouched original payload on fail-open
+  pared: boolean;         // true if compressed by API; false if bypassed or failed open
+  stats?: {
+    tokensOriginal: number;
+    tokensReturned: number;
+    savedPct: number;
+    estSavingsUsd: number;
+    cacheStatus: string;  // &quot;DETERMINISTIC&quot; | &quot;HIT&quot; | &quot;MISS&quot;
+    latencyMs: number;
+  };
+}</code></pre>
+</div>
+<h3 id="programmatic-stdio-proxy">Programmatic Stdio Proxy<a class="heading-anchor" href="#programmatic-stdio-proxy" aria-label="Link to Programmatic Stdio Proxy">#</a></h3>
+<p>You can also embed the stdio proxy inside custom Node MCP harnesses using <code>runStdioProxy</code>:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">ts</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-ts">import { runStdioProxy } from &quot;pare-mcp-proxy&quot;;
+
+const exitCode = await runStdioProxy({
+  command: &quot;npx&quot;,
+  args: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-github&quot;],
+  apiKey: process.env.PARE_API_KEY,
+  format: &quot;compact&quot;,
+  injectIntent: false,
+  timeoutMs: 1500,
+});</code></pre>
+</div>
+<hr />
+<h2 id="python-sdk-pare-mcp-proxy">Python SDK (<code>pare-mcp-proxy</code>)<a class="heading-anchor" href="#python-sdk-pare-mcp-proxy" aria-label="Link to Python SDK (pare-mcp-proxy)">#</a></h2>
+<p>Install via <code>pip</code> or <code>uv</code> (Python <code>&gt;= 3.11</code>, stdlib-only, zero runtime dependencies):</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">bash</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-bash">pip install pare-mcp-proxy
+# or
+uv add pare-mcp-proxy</code></pre>
+</div>
+<h3 id="pare-tool-decorator-sync-async"><code>@pare_tool</code> Decorator (Sync &amp; Async)<a class="heading-anchor" href="#pare-tool-decorator-sync-async" aria-label="Link to @pare_tool Decorator (Sync &amp; Async)">#</a></h3>
+<p><code>@pare_tool</code> works transparently on both synchronous and <code>async def</code> functions that return <code>str</code>, <code>dict</code>, or <code>list</code>:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">python</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-python">from pare_mcp import pare_tool
+
+@pare_tool(intent=&quot;return open PR numbers, titles, and authors&quot;)
+def list_open_prs(repo: str) -&gt; list[dict]:
+    return github_client.get_pulls(repo, state=&quot;open&quot;)
+
+@pare_tool(intent=&quot;issue keys, summaries, and statuses&quot;, fmt=&quot;compact&quot;)
+async def search_jira_sprint(jql: str) -&gt; dict:
+    return await jira_client.search(jql)</code></pre>
+</div>
+<h3 id="pare-payload-direct-function"><code>pare_payload(...)</code> Direct Function<a class="heading-anchor" href="#pare-payload-direct-function" aria-label="Link to pare_payload(...) Direct Function">#</a></h3>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">python</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-python">from pare_mcp import pare_payload
+
+slim = pare_payload(
+    raw_dict_or_str,
+    tool=&quot;stripe:list_charges&quot;,
+    intent=&quot;charge ids, amounts, currencies, and failure_message&quot;,
+    fmt=&quot;json&quot;,
+    structured=True,
+    timeout_seconds=1.5,
+)</code></pre>
+</div>
+<hr />
+<h2 id="framework-recipes">Framework Recipes<a class="heading-anchor" href="#framework-recipes" aria-label="Link to Framework Recipes">#</a></h2>
+<h3 id="langgraph-langchain">LangGraph / LangChain<a class="heading-anchor" href="#langgraph-langchain" aria-label="Link to LangGraph / LangChain">#</a></h3>
+<p>Place <code>@pare_tool</code> <strong>under</strong> <code>@tool</code> so LangChain inspects the tool signature while PareMCP slims the return value:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">python</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-python">from langchain_core.tools import tool
+from pare_mcp import pare_tool
+
+@tool
+@pare_tool(intent=&quot;issue id, title, state, and assignee login&quot;)
+def list_github_issues(owner: str, repo: str) -&gt; list[dict]:
+    &quot;&quot;&quot;Fetch open GitHub issues for a repository.&quot;&quot;&quot;
+    return fetch_issues_from_github(owner, repo)</code></pre>
+</div>
+<h3 id="crewai">CrewAI<a class="heading-anchor" href="#crewai" aria-label="Link to CrewAI">#</a></h3>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">python</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-python">from crewai.tools import tool
+from pare_mcp import pare_tool
+
+@tool(&quot;Search Confluence Pages&quot;)
+@pare_tool(intent=&quot;page ids, titles, space keys, and webui links&quot;)
+def search_confluence(query: str) -&gt; dict:
+    &quot;&quot;&quot;Search internal engineering docs in Confluence.&quot;&quot;&quot;
+    return confluence_api.search(query)</code></pre>
+</div>
+<h3 id="pydanticai">PydanticAI<a class="heading-anchor" href="#pydanticai" aria-label="Link to PydanticAI">#</a></h3>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">python</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-python">from pydantic_ai import Agent
+from pare_mcp import pare_tool
+
+agent = Agent(&quot;anthropic:claude-sonnet-4-0&quot;)
+
+@agent.tool_plain
+@pare_tool(intent=&quot;sentry issue id, title, count, and culprit&quot;)
+async def get_recent_sentry_errors(project: str) -&gt; list[dict]:
+    return await sentry_client.list_issues(project)</code></pre>
+</div>
+<aside class="doc-callout doc-callout-tip"><div class="doc-callout-title">tip</div><p>When your framework expects a parsed Python <code>dict</code> or <code>list</code> rather than a compact string (for example, a Pydantic return schema), call <code>pare_payload(..., structured=True)</code> and <code>json.loads()</code> the output — falling back to the raw object if parsing fails.</p></aside>
+      </div>
+    </article>
+    
+    <nav class="docs-pagination" aria-label="Page navigation">
+      <a class="page-nav-card prev" href="/docs/cli-and-proxy.html"><span class="page-nav-dir">&larr; Previous</span><span class="page-nav-title">CLI &amp; Stdio Proxy</span></a>
+      <a class="page-nav-card next" href="/docs/http-api.html"><span class="page-nav-dir">Next &rarr;</span><span class="page-nav-title">HTTP API Reference</span></a>
+    </nav>
+    </main>
+    <aside class="docs-toc" aria-label="On this page">
+          <div class="toc-title">On This Page</div>
+          <ul class="toc-list">
+            <li class="toc-item level-2"><a href="#typescript-node-js-sdk">TypeScript / Node.js SDK</a></li>
+            <li class="toc-item level-3"><a href="#parepayload-payload-options">parePayload(payload, options?)</a></li>
+            <li class="toc-item level-3"><a href="#programmatic-stdio-proxy">Programmatic Stdio Proxy</a></li>
+            <li class="toc-item level-2"><a href="#python-sdk-pare-mcp-proxy">Python SDK (pare-mcp-proxy)</a></li>
+            <li class="toc-item level-3"><a href="#pare-tool-decorator-sync-async">@pare_tool Decorator (Sync &amp; Async)</a></li>
+            <li class="toc-item level-3"><a href="#pare-payload-direct-function">pare_payload(...) Direct Function</a></li>
+            <li class="toc-item level-2"><a href="#framework-recipes">Framework Recipes</a></li>
+            <li class="toc-item level-3"><a href="#langgraph-langchain">LangGraph / LangChain</a></li>
+            <li class="toc-item level-3"><a href="#crewai">CrewAI</a></li>
+            <li class="toc-item level-3"><a href="#pydanticai">PydanticAI</a></li>
+          </ul>
+        </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 PareMCP &middot; Docs generated cleanly in HTML &amp; Markdown for humans and autonomous agents.</span>
+      <div class="footer-links">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/openapi.json">OpenAPI</a>
+        <a href="/privacy.html">Zero-Retention</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://github.com/paremcp/pare-mcp/tree/main/docs/pages" target="_blank" rel="noopener">Edit Docs on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-backdrop" id="search-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <span class="search-kbd">/</span>
+        <input class="search-input" id="search-input" type="search" placeholder="Search CLI flags, HTTP headers, x402, LangGraph..." autocomplete="off" />
+        <span class="search-kbd">ESC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-foot">
+        <span>↑↓ Navigate &middot; ↵ Open</span>
+        <span>Agent index: /llms.txt</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs.js"></script>
+</body>
+</html>

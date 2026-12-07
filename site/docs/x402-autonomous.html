@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Autonomous Agents (x402) — PareMCP Docs</title>
+  <meta name="description" content="Zero-account HTTP 402 (x402 v2) micro-session billing on Base USDC so headless AI agents and swarms can self-fund PareMCP autonomously." />
+  <link rel="canonical" href="https://paremcp.dev/docs/x402-autonomous.html" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Raw Markdown" href="/docs/x402-autonomous.md" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/docs.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-actions">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
+        <a class="brand" href="/">
+          <span class="brand-mark">P/</span>
+          <span>PareMCP</span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/#playground">Playground</a>
+        <a href="/#benchmarks">Benchmarks</a>
+        <a class="active" href="/docs/index.html">Docs</a>
+        <a href="/#pricing">Pricing</a>
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <span class="search-label">Search docs</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+        <a class="nav-cta" href="https://github.com/paremcp/pare-mcp" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation sections">
+      <div class="sidebar-group">
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/index.html">Documentation Home</a></li>
+        </ul>
+      </div>
+      
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Getting Started</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/quickstart.html">Quickstart</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Clients</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/cli-and-proxy.html">CLI &amp; Stdio Proxy</a></li>
+          <li><a class="sidebar-link" href="/docs/sdk-and-frameworks.html">SDKs &amp; Agent Frameworks</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">API Reference</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/http-api.html">HTTP API Reference</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Autonomous Agents</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="/docs/x402-autonomous.html">Autonomous Agents (x402)</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Deep Dive</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/compression-engine.html">Compression Engine</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Trust &amp; Operations</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/security-privacy.html">Security &amp; Zero-Retention</a></li>
+          <li><a class="sidebar-link" href="/docs/troubleshooting.html">Troubleshooting &amp; Agent Recipes</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-agent-box">
+        <div class="sidebar-agent-title">For AI Agents</div>
+        <div class="sidebar-agent-links">
+          <a href="/llms.txt"><span>/llms.txt</span><span class="badge">INDEX</span></a>
+          <a href="/llms-full.txt"><span>/llms-full.txt</span><span class="badge">FULL</span></a>
+          <a href="/openapi.json"><span>/openapi.json</span><span class="badge">SPEC</span></a>
+        </div>
+      </div>
+    </aside>
+    <main class="docs-main">
+      
+    <div class="docs-breadcrumb-bar">
+      <div class="docs-breadcrumb">
+        <a href="/docs/index.html">Docs</a>
+        <span>/</span>
+        <span>Autonomous Agents</span>
+        <span>/</span>
+        <span class="current">Autonomous Agents (x402)</span>
+      </div>
+      <div class="agent-page-actions">
+        <button class="doc-action-btn" id="copy-markdown-btn" type="button" data-md-url="/docs/x402-autonomous.md">Copy Markdown</button>
+        <a class="doc-action-btn" href="/docs/x402-autonomous.md">Raw .md</a>
+      </div>
+    </div>
+    <article class="docs-article">
+      <header class="docs-article-header">
+        <h1>Autonomous Agents (x402)</h1>
+        <p class="docs-article-lead">Zero-account HTTP 402 (x402 v2) micro-session billing on Base USDC so headless AI agents and swarms can self-fund PareMCP autonomously.</p>
+      </header>
+      <div class="docs-content">
+        <p>Autonomous agents, CI bots, and multi-agent swarms do not need an email address, OAuth login, or credit card to use PareMCP. <code>api.paremcp.dev</code> implements standard <strong>HTTP 402 (<code>x402</code> v2)</strong> with <strong>micro-session bundles</strong> so agents pay once on-chain and burn down 250 calls off-chain at <code>&lt; 15ms</code> latency.</p>
+<h2 id="economics-networks">Economics &amp; Networks<a class="heading-anchor" href="#economics-networks" aria-label="Link to Economics &amp; Networks">#</a></h2>
+<div class="doc-table-wrap"><table><thead><tr><th style="text-align:left">Parameter</th><th style="text-align:left">Production (<code>api.paremcp.dev</code>)</th><th style="text-align:left">Development (<code>api.dev.paremcp.dev</code>)</th></tr></thead><tbody><tr><td style="text-align:left">Protocol</td><td style="text-align:left">x402 v2 (<code>exact</code> scheme, EIP-3009)</td><td style="text-align:left">x402 v2 (<code>exact</code> scheme, EIP-3009)</td></tr><tr><td style="text-align:left">CAIP-2 Network</td><td style="text-align:left"><code>eip155:8453</code> (Base Mainnet)</td><td style="text-align:left"><code>eip155:84532</code> (Base Sepolia)</td></tr><tr><td style="text-align:left">USDC Asset</td><td style="text-align:left"><code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></td><td style="text-align:left"><code>0x036CbD53842c5426634e7929541eC2318f3dCF7e</code></td></tr><tr><td style="text-align:left">EIP-712 Domain</td><td style="text-align:left"><code>name: &quot;USD Coin&quot;</code>, <code>version: &quot;2&quot;</code></td><td style="text-align:left"><code>name: &quot;USDC&quot;</code>, <code>version: &quot;2&quot;</code></td></tr><tr><td style="text-align:left">Bundle Price</td><td style="text-align:left"><code>$0.05</code> USDC (<code>50000</code> atomic units, 6 decimals)</td><td style="text-align:left"><code>$0.05</code> USDC (<code>50000</code> atomic units)</td></tr><tr><td style="text-align:left">Calls per Bundle</td><td style="text-align:left"><code>250</code> calls (<code>$0.0002</code> / call)</td><td style="text-align:left"><code>250</code> calls (<code>$0.0002</code> / call)</td></tr><tr><td style="text-align:left">Session TTL</td><td style="text-align:left">24 hours (<code>86400</code> seconds)</td><td style="text-align:left">24 hours (<code>86400</code> seconds)</td></tr></tbody></table></div>
+<aside class="doc-callout doc-callout-tip"><div class="doc-callout-title">tip</div><p><strong>Why 250-call micro-sessions instead of per-request on-chain settlement?</strong> Settling <code>$0.05</code> once eliminates per-call blockchain latency (calls #2–#250 run off-chain in <code>&lt; 15ms</code>) and keeps per-call unit economics at <code>$0.0002</code> even when compressing small payloads.</p></aside>
+<h2 id="3-step-autonomous-protocol">3-Step Autonomous Protocol<a class="heading-anchor" href="#3-step-autonomous-protocol" aria-label="Link to 3-Step Autonomous Protocol">#</a></h2>
+<h3 id="step-1-discover-payment-requirements-402-payment-required">Step 1: Discover Payment Requirements (<code>402 Payment Required</code>)<a class="heading-anchor" href="#step-1-discover-payment-requirements-402-payment-required" aria-label="Link to Step 1: Discover Payment Requirements (402 Payment Required)">#</a></h3>
+<p>Send a request without <code>Authorization</code> to either <code>POST /v1/pare</code> or <code>POST /v1/billing/x402-session</code>:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">bash</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-bash">curl -i -sS -X POST https://api.paremcp.dev/v1/billing/x402-session</code></pre>
+</div>
+<p>The server responds with HTTP <code>402 Payment Required</code> and a Base64-encoded <code>PAYMENT-REQUIRED</code> header decoding to:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">json</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-json">{
+  &quot;x402Version&quot;: 2,
+  &quot;error&quot;: &quot;PAYMENT-SIGNATURE header required to mint x402 session&quot;,
+  &quot;resource&quot;: {
+    &quot;url&quot;: &quot;https://api.paremcp.dev/v1/billing/x402-session&quot;,
+    &quot;description&quot;: &quot;PareMCP compression (250-call x402 session bundle)&quot;,
+    &quot;mimeType&quot;: &quot;application/json&quot;
+  },
+  &quot;accepts&quot;: [
+    {
+      &quot;scheme&quot;: &quot;exact&quot;,
+      &quot;network&quot;: &quot;eip155:8453&quot;,
+      &quot;amount&quot;: &quot;50000&quot;,
+      &quot;asset&quot;: &quot;0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&quot;,
+      &quot;payTo&quot;: &quot;0x...&quot;,
+      &quot;maxTimeoutSeconds&quot;: 60,
+      &quot;extra&quot;: {
+        &quot;name&quot;: &quot;USD Coin&quot;,
+        &quot;version&quot;: &quot;2&quot;,
+        &quot;bundle_calls&quot;: 250,
+        &quot;session_ttl_seconds&quot;: 86400
+      }
+    }
+  ]
+}</code></pre>
+</div>
+<h3 id="step-2-sign-eip-3009-authorization-settle">Step 2: Sign EIP-3009 Authorization &amp; Settle<a class="heading-anchor" href="#step-2-sign-eip-3009-authorization-settle" aria-label="Link to Step 2: Sign EIP-3009 Authorization &amp; Settle">#</a></h3>
+<p>Using any x402 v2 client (for example <code>@x402/fetch</code> or a wallet signer implementing EIP-3009 <code>transferWithAuthorization</code>), sign the <code>accepts[0]</code> requirement and send the Base64-encoded <code>PAYMENT-SIGNATURE</code> header to <strong>either</strong>:</p>
+<ul><li><strong><code>POST /v1/billing/x402-session</code></strong> — mints a fresh <code>pare_x402_...</code> token with all <code>250</code> calls remaining.</li><li><strong><code>POST /v1/pare</code></strong> — settles, compresses your payload immediately (consuming call #1), and returns <code>X-Pare-Session-Token</code> + <code>X-Pare-Session-Calls-Remaining: 249</code> + <code>PAYMENT-RESPONSE</code> in the same HTTP round-trip.</li></ul>
+<p>Example mint response from <code>POST /v1/billing/x402-session</code> (<code>200 OK</code>):</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">json</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-json">{
+  &quot;session_id&quot;: &quot;x402_4b1f9c...&quot;,
+  &quot;token&quot;: &quot;pare_x402_...&quot;,
+  &quot;calls_remaining&quot;: 250,
+  &quot;expires_at&quot;: 1796774400,
+  &quot;transaction&quot;: &quot;0x...&quot;,
+  &quot;network&quot;: &quot;eip155:8453&quot;,
+  &quot;payer&quot;: &quot;0x...&quot;
+}</code></pre>
+</div>
+<h3 id="step-3-reuse-the-hmac-session-token-for-calls-2-250">Step 3: Reuse the HMAC Session Token for Calls #2–#250<a class="heading-anchor" href="#step-3-reuse-the-hmac-session-token-for-calls-2-250" aria-label="Link to Step 3: Reuse the HMAC Session Token for Calls #2–#250">#</a></h3>
+<p>Cache the returned <code>pare_x402_...</code> token in memory and pass it as a standard Bearer token on subsequent <code>POST /v1/pare</code> calls:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">bash</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-bash">curl -sS https://api.paremcp.dev/v1/pare \
+  -H &quot;Authorization: Bearer pare_x402_...&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;X-Pare-Tool: github:list_pull_requests&quot; \
+  --data-binary @payload.json</code></pre>
+</div>
+<p>Each response includes:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">text</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-text">X-Pare-Session-Calls-Remaining: 248</code></pre>
+</div>
+<p>When <code>X-Pare-Session-Calls-Remaining</code> reaches <code>0</code> (or the 24-hour TTL expires), the next call returns <code>402 Payment Required</code> with a fresh <code>PAYMENT-REQUIRED</code> header so your agent can seamlessly roll over to a new 250-call bundle.</p>
+<h2 id="agent-loop-pattern-typescript">Agent Loop Pattern (TypeScript)<a class="heading-anchor" href="#agent-loop-pattern-typescript" aria-label="Link to Agent Loop Pattern (TypeScript)">#</a></h2>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">ts</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-ts">let sessionToken: string | undefined = process.env.PARE_API_KEY;
+
+async function pareWithAutoRenew(payload: string, tool: string, intent?: string): Promise&lt;string&gt; {
+  const send = (headers: Record&lt;string, string&gt;) =&gt;
+    fetch(&quot;https://api.paremcp.dev/v1/pare&quot;, {
+      method: &quot;POST&quot;,
+      headers: {
+        &quot;Content-Type&quot;: &quot;application/json&quot;,
+        &quot;X-Pare-Tool&quot;: tool,
+        ...(intent ? { &quot;X-Agent-Intent&quot;: intent } : {}),
+        ...headers,
+      },
+      body: payload,
+      signal: AbortSignal.timeout(3000),
+    });
+
+  let res = await send(sessionToken ? { Authorization: `Bearer ${sessionToken}` } : {});
+
+  if (res.status === 402) {
+    const paymentRequired = res.headers.get(&quot;payment-required&quot;);
+    if (!paymentRequired) return payload; // Fail open
+    const paymentSig = await signX402Payment(paymentRequired); // Your x402 v2 wallet signer
+    res = await send({ &quot;PAYMENT-SIGNATURE&quot;: paymentSig });
+    const minted = res.headers.get(&quot;x-pare-session-token&quot;);
+    if (minted) sessionToken = minted;
+  }
+
+  return res.ok ? await res.text() : payload; // Always fail open
+}</code></pre>
+</div>
+<aside class="doc-callout doc-callout-note"><div class="doc-callout-title">note</div><p>Replay protection is enforced server-side for 7 days per settled transaction/nonce. Always generate a fresh EIP-3009 nonce when renewing an expired or exhausted session.</p></aside>
+      </div>
+    </article>
+    
+    <nav class="docs-pagination" aria-label="Page navigation">
+      <a class="page-nav-card prev" href="/docs/http-api.html"><span class="page-nav-dir">&larr; Previous</span><span class="page-nav-title">HTTP API Reference</span></a>
+      <a class="page-nav-card next" href="/docs/compression-engine.html"><span class="page-nav-dir">Next &rarr;</span><span class="page-nav-title">Compression Engine</span></a>
+    </nav>
+    </main>
+    <aside class="docs-toc" aria-label="On this page">
+          <div class="toc-title">On This Page</div>
+          <ul class="toc-list">
+            <li class="toc-item level-2"><a href="#economics-networks">Economics &amp; Networks</a></li>
+            <li class="toc-item level-2"><a href="#3-step-autonomous-protocol">3-Step Autonomous Protocol</a></li>
+            <li class="toc-item level-3"><a href="#step-1-discover-payment-requirements-402-payment-required">Step 1: Discover Payment Requirements (402 Payment Required)</a></li>
+            <li class="toc-item level-3"><a href="#step-2-sign-eip-3009-authorization-settle">Step 2: Sign EIP-3009 Authorization &amp; Settle</a></li>
+            <li class="toc-item level-3"><a href="#step-3-reuse-the-hmac-session-token-for-calls-2-250">Step 3: Reuse the HMAC Session Token for Calls #2–#250</a></li>
+            <li class="toc-item level-2"><a href="#agent-loop-pattern-typescript">Agent Loop Pattern (TypeScript)</a></li>
+          </ul>
+        </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 PareMCP &middot; Docs generated cleanly in HTML &amp; Markdown for humans and autonomous agents.</span>
+      <div class="footer-links">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/openapi.json">OpenAPI</a>
+        <a href="/privacy.html">Zero-Retention</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://github.com/paremcp/pare-mcp/tree/main/docs/pages" target="_blank" rel="noopener">Edit Docs on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-backdrop" id="search-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <span class="search-kbd">/</span>
+        <input class="search-input" id="search-input" type="search" placeholder="Search CLI flags, HTTP headers, x402, LangGraph..." autocomplete="off" />
+        <span class="search-kbd">ESC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-foot">
+        <span>↑↓ Navigate &middot; ↵ Open</span>
+        <span>Agent index: /llms.txt</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://paremcp.dev/sitemap.xml
+# AI Agents: see https://paremcp.dev/llms.txt and https://paremcp.dev/llms-full.txt

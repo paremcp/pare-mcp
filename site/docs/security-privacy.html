@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security &amp; Zero-Retention — PareMCP Docs</title>
+  <meta name="description" content="Architectural security review guide covering local credential isolation, zero payload retention, anonymized key-tree caching, and telemetry boundaries." />
+  <link rel="canonical" href="https://paremcp.dev/docs/security-privacy.html" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Raw Markdown" href="/docs/security-privacy.md" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/docs.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-actions">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
+        <a class="brand" href="/">
+          <span class="brand-mark">P/</span>
+          <span>PareMCP</span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/#playground">Playground</a>
+        <a href="/#benchmarks">Benchmarks</a>
+        <a class="active" href="/docs/index.html">Docs</a>
+        <a href="/#pricing">Pricing</a>
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <span class="search-label">Search docs</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+        <a class="nav-cta" href="https://github.com/paremcp/pare-mcp" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation sections">
+      <div class="sidebar-group">
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/index.html">Documentation Home</a></li>
+        </ul>
+      </div>
+      
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Getting Started</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/quickstart.html">Quickstart</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Clients</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/cli-and-proxy.html">CLI &amp; Stdio Proxy</a></li>
+          <li><a class="sidebar-link" href="/docs/sdk-and-frameworks.html">SDKs &amp; Agent Frameworks</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">API Reference</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/http-api.html">HTTP API Reference</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Autonomous Agents</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/x402-autonomous.html">Autonomous Agents (x402)</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Deep Dive</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/compression-engine.html">Compression Engine</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Trust &amp; Operations</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="/docs/security-privacy.html">Security &amp; Zero-Retention</a></li>
+          <li><a class="sidebar-link" href="/docs/troubleshooting.html">Troubleshooting &amp; Agent Recipes</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-agent-box">
+        <div class="sidebar-agent-title">For AI Agents</div>
+        <div class="sidebar-agent-links">
+          <a href="/llms.txt"><span>/llms.txt</span><span class="badge">INDEX</span></a>
+          <a href="/llms-full.txt"><span>/llms-full.txt</span><span class="badge">FULL</span></a>
+          <a href="/openapi.json"><span>/openapi.json</span><span class="badge">SPEC</span></a>
+        </div>
+      </div>
+    </aside>
+    <main class="docs-main">
+      
+    <div class="docs-breadcrumb-bar">
+      <div class="docs-breadcrumb">
+        <a href="/docs/index.html">Docs</a>
+        <span>/</span>
+        <span>Trust &amp; Operations</span>
+        <span>/</span>
+        <span class="current">Security &amp; Zero-Retention</span>
+      </div>
+      <div class="agent-page-actions">
+        <button class="doc-action-btn" id="copy-markdown-btn" type="button" data-md-url="/docs/security-privacy.md">Copy Markdown</button>
+        <a class="doc-action-btn" href="/docs/security-privacy.md">Raw .md</a>
+      </div>
+    </div>
+    <article class="docs-article">
+      <header class="docs-article-header">
+        <h1>Security &amp; Zero-Retention</h1>
+        <p class="docs-article-lead">Architectural security review guide covering local credential isolation, zero payload retention, anonymized key-tree caching, and telemetry boundaries.</p>
+      </header>
+      <div class="docs-content">
+        <p>PareMCP is built to pass production security and InfoSec reviews without requiring teams to hand over upstream API tokens or store sensitive tool payloads in a third-party SaaS.</p>
+<h2 id="1-local-credential-boundary">1. Local Credential Boundary<a class="heading-anchor" href="#1-local-credential-boundary" aria-label="Link to 1. Local Credential Boundary">#</a></h2>
+<p>Upstream MCP servers always execute <strong>inside your own environment</strong> (developer laptop, CI runner, VPC, or container):</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">text</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-text">[AI Agent / IDE]
+      | stdio (local)
+      v
+[pare-mcp-proxy]  --(local stdio)--&gt;  [Upstream MCP Server] --(your secrets)--&gt; [GitHub / Jira / DB]
+      |
+      | HTTPS POST /v1/pare (raw tool response payload ONLY; no upstream tokens)
+      v
+[api.paremcp.dev] (ephemeral Lambda memory in us-east-1; 0 bytes retained)</code></pre>
+</div>
+<ul><li>GitHub PATs, Jira API tokens, Stripe keys, Slack tokens, and Postgres connection strings <strong>never leave your host</strong>.</li><li>The open-source wrappers (<code>packages/mcp-ts</code> and <code>packages/mcp-py</code>) are ~100–150 lines with zero runtime dependencies so security teams can audit every outbound <code>fetch</code> / <code>urlopen</code> call in minutes.</li></ul>
+<h2 id="2-zero-payload-retention">2. Zero Payload Retention<a class="heading-anchor" href="#2-zero-payload-retention" aria-label="Link to 2. Zero Payload Retention">#</a></h2>
+<ul><li>Incoming payloads on <code>POST /v1/pare</code> are parsed, pruned, and serialized exclusively in volatile RAM inside ephemeral AWS Lambda execution environments in <code>us-east-1</code>.</li><li>Raw payload contents, string values, and upstream secrets are <strong>never logged to CloudWatch, never written to DynamoDB or S3, and never used for model training</strong>.</li></ul>
+<h2 id="3-anonymized-stage-2-schema-extraction">3. Anonymized Stage 2 Schema Extraction<a class="heading-anchor" href="#3-anonymized-stage-2-schema-extraction" aria-label="Link to 3. Anonymized Stage 2 Schema Extraction">#</a></h2>
+<p>When Stage 2 runs on a cache miss, PareMCP extracts a strict <strong>key-type tree</strong> (<code>&lt;= 4,096</code> bytes, max depth 6, max 40 keys/object, max 3 sampled array elements):</p>
+<ul><li><strong>Zero values</strong>: Every primitive value is replaced with its type label (<code>&quot;str&quot;</code>, <code>&quot;int&quot;</code>, <code>&quot;float&quot;</code>, <code>&quot;bool&quot;</code>, <code>&quot;null&quot;</code>).</li><li><strong>Dynamic/PII key collapsing</strong>: Any object key matching a UUID, email address, numeric ID, 16+ char hex ID, HTTP(S) URL, length <code>&gt; 64</code>, or non-identifier characters is replaced with <code>&lt;dynamic_key&gt;</code> before hashing or synthesis.</li><li><strong>Short TTL</strong>: Only the resulting structural hash and deterministic JMESPath expression are cached in DynamoDB with a 7-day TTL.</li></ul>
+<p>Example transformation before Stage 2 ever sees a schema:</p>
+<div class="doc-code-wrap">
+  <div class="doc-code-head">
+    <span class="doc-code-lang">json</span>
+    <button class="btn-copy" type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code class="lang-json">// Raw payload in memory (NEVER stored or sent to LLM):
+{
+  &quot;users_by_email&quot;: {
+    &quot;alice@acme.com&quot;: { &quot;id&quot;: 9182, &quot;token&quot;: &quot;sk_secret_123&quot;, &quot;role&quot;: &quot;admin&quot; }
+  }
+}
+
+// Anonymized structural key-tree:
+{
+  &quot;users_by_email&quot;: {
+    &quot;&lt;dynamic_key&gt;&quot;: { &quot;id&quot;: &quot;int&quot;, &quot;token&quot;: &quot;str&quot;, &quot;role&quot;: &quot;str&quot; }
+  }
+}</code></pre>
+</div>
+<h2 id="4-telemetry-credential-storage">4. Telemetry &amp; Credential Storage<a class="heading-anchor" href="#4-telemetry-credential-storage" aria-label="Link to 4. Telemetry &amp; Credential Storage">#</a></h2>
+<p>Operational logs emit <strong>only</strong> whitelisted numeric and structural counters:</p>
+<ul><li><code>request_id</code>, one-way hashed <code>account_hash</code>, anonymized <code>shape_hash</code>, <code>source_signature</code>, <code>payload_kind</code>, <code>format_used</code>, <code>cache_status</code>, <code>tokens_original</code>, <code>tokens_returned</code>, <code>saved_pct</code>, <code>latency_ms</code>, and <code>recovered_malformed_json</code>.</li><li>API keys are stored exclusively as one-way <strong>SHA-256 hashes</strong> (<code>pare_live_...</code> is shown once at signup and cannot be recovered).</li><li>Payment cards are handled solely by Stripe; x402 settlements verify signed EIP-3009 authorizations without storing user private keys.</li></ul>
+<h2 id="5-self-audit-checklist">5. Self-Audit Checklist<a class="heading-anchor" href="#5-self-audit-checklist" aria-label="Link to 5. Self-Audit Checklist">#</a></h2>
+<ol><li>Inspect <a href="https://github.com/paremcp/pare-mcp/blob/main/packages/mcp-ts/src/proxy.ts" target="_blank" rel="noopener"><code>packages/mcp-ts/src/proxy.ts</code></a> and <a href="https://github.com/paremcp/pare-mcp/blob/main/packages/mcp-ts/src/sdk.ts" target="_blank" rel="noopener"><code>sdk.ts</code></a> to confirm zero third-party packages and exact outbound headers.</li><li>Verify <code>tools/list</code> passthrough by omitting <code>--inject-intent</code>.</li><li>Review our legal <a href="/privacy.html">Zero-Retention Privacy Policy</a> and <a href="/terms.html">Terms of Service</a>.</li></ol>
+      </div>
+    </article>
+    
+    <nav class="docs-pagination" aria-label="Page navigation">
+      <a class="page-nav-card prev" href="/docs/compression-engine.html"><span class="page-nav-dir">&larr; Previous</span><span class="page-nav-title">Compression Engine</span></a>
+      <a class="page-nav-card next" href="/docs/troubleshooting.html"><span class="page-nav-dir">Next &rarr;</span><span class="page-nav-title">Troubleshooting &amp; Agent Recipes</span></a>
+    </nav>
+    </main>
+    <aside class="docs-toc" aria-label="On this page">
+          <div class="toc-title">On This Page</div>
+          <ul class="toc-list">
+            <li class="toc-item level-2"><a href="#1-local-credential-boundary">1. Local Credential Boundary</a></li>
+            <li class="toc-item level-2"><a href="#2-zero-payload-retention">2. Zero Payload Retention</a></li>
+            <li class="toc-item level-2"><a href="#3-anonymized-stage-2-schema-extraction">3. Anonymized Stage 2 Schema Extraction</a></li>
+            <li class="toc-item level-2"><a href="#4-telemetry-credential-storage">4. Telemetry &amp; Credential Storage</a></li>
+            <li class="toc-item level-2"><a href="#5-self-audit-checklist">5. Self-Audit Checklist</a></li>
+          </ul>
+        </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 PareMCP &middot; Docs generated cleanly in HTML &amp; Markdown for humans and autonomous agents.</span>
+      <div class="footer-links">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/openapi.json">OpenAPI</a>
+        <a href="/privacy.html">Zero-Retention</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://github.com/paremcp/pare-mcp/tree/main/docs/pages" target="_blank" rel="noopener">Edit Docs on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-backdrop" id="search-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <span class="search-kbd">/</span>
+        <input class="search-input" id="search-input" type="search" placeholder="Search CLI flags, HTTP headers, x402, LangGraph..." autocomplete="off" />
+        <span class="search-kbd">ESC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-foot">
+        <span>↑↓ Navigate &middot; ↵ Open</span>
+        <span>Agent index: /llms.txt</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation — PareMCP Docs</title>
+  <meta name="description" content="Technical documentation for PareMCP: CLI &amp; stdio proxy, TypeScript &amp; Python SDKs, HTTP API reference, HTTP 402 (x402 v2) autonomous billing, compression architecture, and zero-retention security." />
+  <link rel="canonical" href="https://paremcp.dev/docs/index.html" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Raw Markdown" href="/llms.txt" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/docs.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-actions">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
+        <a class="brand" href="/">
+          <span class="brand-mark">P/</span>
+          <span>PareMCP</span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/#playground">Playground</a>
+        <a href="/#benchmarks">Benchmarks</a>
+        <a class="active" href="/docs/index.html">Docs</a>
+        <a href="/#pricing">Pricing</a>
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <span class="search-label">Search docs</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+        <a class="nav-cta" href="https://github.com/paremcp/pare-mcp" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation sections">
+      <div class="sidebar-group">
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="/docs/index.html">Documentation Home</a></li>
+        </ul>
+      </div>
+      
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Getting Started</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/quickstart.html">Quickstart</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Clients</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/cli-and-proxy.html">CLI &amp; Stdio Proxy</a></li>
+          <li><a class="sidebar-link" href="/docs/sdk-and-frameworks.html">SDKs &amp; Agent Frameworks</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">API Reference</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/http-api.html">HTTP API Reference</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Autonomous Agents</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/x402-autonomous.html">Autonomous Agents (x402)</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Deep Dive</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/compression-engine.html">Compression Engine</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Trust &amp; Operations</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="/docs/security-privacy.html">Security &amp; Zero-Retention</a></li>
+          <li><a class="sidebar-link" href="/docs/troubleshooting.html">Troubleshooting &amp; Agent Recipes</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-agent-box">
+        <div class="sidebar-agent-title">For AI Agents</div>
+        <div class="sidebar-agent-links">
+          <a href="/llms.txt"><span>/llms.txt</span><span class="badge">INDEX</span></a>
+          <a href="/llms-full.txt"><span>/llms-full.txt</span><span class="badge">FULL</span></a>
+          <a href="/openapi.json"><span>/openapi.json</span><span class="badge">SPEC</span></a>
+        </div>
+      </div>
+    </aside>
+    <main class="docs-main">
+      
+    <section class="docs-hub-hero">
+      <p class="hero-eyebrow">Documentation &middot; Humans &amp; Autonomous Agents</p>
+      <h1>PareMCP Technical Documentation</h1>
+      <p>
+        Drop-in MCP stdio proxies, zero-dependency TypeScript &amp; Python SDKs, stateless HTTP wire specification,
+        and autonomous HTTP 402 (x402 v2) billing — every page is also served as raw Markdown for token-efficient agent ingestion.
+      </p>
+      <div class="hub-agent-strip">
+        <strong>AGENT SHORTCUTS:</strong>
+        <a href="/llms.txt">/llms.txt</a>
+        <a href="/llms-full.txt">/llms-full.txt</a>
+        <a href="/openapi.json">/openapi.json</a>
+      </div>
+    </section>
+    <section class="docs-card-grid" aria-label="Documentation topics">
+      
+      <a class="doc-index-card" href="/docs/quickstart.html">
+        <div>
+          <div class="doc-index-section">Getting Started</div>
+          <h2>Quickstart</h2>
+          <p>Cut MCP tool output tokens by 70-90% in under 30 seconds with Claude Code, Cursor, Windsurf, Python, or direct HTTP.</p>
+        </div>
+        <div class="doc-index-foot">
+          <span>/docs/quickstart.md</span>
+          <span class="open">Read &rarr;</span>
+        </div>
+      </a>
+
+      <a class="doc-index-card" href="/docs/cli-and-proxy.html">
+        <div>
+          <div class="doc-index-section">Clients</div>
+          <h2>CLI &amp; Stdio Proxy</h2>
+          <p>Complete reference for pare-mcp-proxy (Node.js and Python), CLI commands, flags, environment variables, config discovery, and fail-open guarantees.</p>
+        </div>
+        <div class="doc-index-foot">
+          <span>/docs/cli-and-proxy.md</span>
+          <span class="open">Read &rarr;</span>
+        </div>
+      </a>
+
+      <a class="doc-index-card" href="/docs/sdk-and-frameworks.html">
+        <div>
+          <div class="doc-index-section">Clients</div>
+          <h2>SDKs &amp; Agent Frameworks</h2>
+          <p>Embed PareMCP directly into TypeScript, Python, LangGraph, CrewAI, and PydanticAI tool pipelines with zero runtime dependencies.</p>
+        </div>
+        <div class="doc-index-foot">
+          <span>/docs/sdk-and-frameworks.md</span>
+          <span class="open">Read &rarr;</span>
+        </div>
+      </a>
+
+      <a class="doc-index-card" href="/docs/http-api.html">
+        <div>
+          <div class="doc-index-section">API Reference</div>
+          <h2>HTTP API Reference</h2>
+          <p>Complete wire specification for api.paremcp.dev — endpoints, headers, JSON envelope mode, telemetry headers, billing routes, and error codes.</p>
+        </div>
+        <div class="doc-index-foot">
+          <span>/docs/http-api.md</span>
+          <span class="open">Read &rarr;</span>
+        </div>
+      </a>
+
+      <a class="doc-index-card" href="/docs/x402-autonomous.html">
+        <div>
+          <div class="doc-index-section">Autonomous Agents</div>
+          <h2>Autonomous Agents (x402)</h2>
+          <p>Zero-account HTTP 402 (x402 v2) micro-session billing on Base USDC so headless AI agents and swarms can self-fund PareMCP autonomously.</p>
+        </div>
+        <div class="doc-index-foot">
+          <span>/docs/x402-autonomous.md</span>
+          <span class="open">Read &rarr;</span>
+        </div>
+      </a>
+
+      <a class="doc-index-card" href="/docs/compression-engine.html">
+        <div>
+          <div class="doc-index-section">Deep Dive</div>
+          <h2>Compression Engine</h2>
+          <p>How PareMCP's two-stage deterministic pruner and schema-cached field projector achieve 70-90% token cuts in under 25ms.</p>
+        </div>
+        <div class="doc-index-foot">
+          <span>/docs/compression-engine.md</span>
+          <span class="open">Read &rarr;</span>
+        </div>
+      </a>
+
+      <a class="doc-index-card" href="/docs/security-privacy.html">
+        <div>
+          <div class="doc-index-section">Trust &amp; Operations</div>
+          <h2>Security &amp; Zero-Retention</h2>
+          <p>Architectural security review guide covering local credential isolation, zero payload retention, anonymized key-tree caching, and telemetry boundaries.</p>
+        </div>
+        <div class="doc-index-foot">
+          <span>/docs/security-privacy.md</span>
+          <span class="open">Read &rarr;</span>
+        </div>
+      </a>
+
+      <a class="doc-index-card" href="/docs/troubleshooting.html">
+        <div>
+          <div class="doc-index-section">Trust &amp; Operations</div>
+          <h2>Troubleshooting &amp; Agent Recipes</h2>
+          <p>Diagnose fail-open bypasses, tune timeouts and formats, preserve prompt caches, and copy ready-to-use agent instructions.</p>
+        </div>
+        <div class="doc-index-foot">
+          <span>/docs/troubleshooting.md</span>
+          <span class="open">Read &rarr;</span>
+        </div>
+      </a>
+    </section>
+    </main>
+    <aside class="docs-toc"></aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 PareMCP &middot; Docs generated cleanly in HTML &amp; Markdown for humans and autonomous agents.</span>
+      <div class="footer-links">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/openapi.json">OpenAPI</a>
+        <a href="/privacy.html">Zero-Retention</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://github.com/paremcp/pare-mcp/tree/main/docs/pages" target="_blank" rel="noopener">Edit Docs on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-backdrop" id="search-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <span class="search-kbd">/</span>
+        <input class="search-input" id="search-input" type="search" placeholder="Search CLI flags, HTTP headers, x402, LangGraph..." autocomplete="off" />
+        <span class="search-kbd">ESC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-foot">
+        <span>↑↓ Navigate &middot; ↵ Open</span>
+        <span>Agent index: /llms.txt</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# PareMCP
+
+> Cut MCP & AI agent tool-output token bloat by 70–90% in <25ms. Drop-in open-source stdio proxy (`pare-mcp-proxy` on npm & PyPI), zero-retention serverless compression API (`https://api.paremcp.dev/v1/pare`), and zero-account HTTP 402 (x402 v2) autonomous billing.
+
+## Quickstart Command
+
+```bash
+npx -y pare-mcp-proxy wrap -- npx -y @modelcontextprotocol/server-github
+```
+
+## Machine-Readable Endpoints
+
+- [Complete Docs (Single File)](https://paremcp.dev/llms-full.txt): All documentation pages concatenated as clean Markdown
+- [OpenAPI 3.1 Specification](https://paremcp.dev/openapi.json): Complete schema for https://api.paremcp.dev
+- [Zero-Retention Privacy Policy](https://paremcp.dev/privacy.html): In-memory processing & anonymized schema caching guarantees
+
+## Getting Started
+
+- [Quickstart](https://paremcp.dev/docs/quickstart.md): Cut MCP tool output tokens by 70-90% in under 30 seconds with Claude Code, Cursor, Windsurf, Python, or direct HTTP.
+
+## Clients
+
+- [CLI & Stdio Proxy](https://paremcp.dev/docs/cli-and-proxy.md): Complete reference for pare-mcp-proxy (Node.js and Python), CLI commands, flags, environment variables, config discovery, and fail-open guarantees.
+- [SDKs & Agent Frameworks](https://paremcp.dev/docs/sdk-and-frameworks.md): Embed PareMCP directly into TypeScript, Python, LangGraph, CrewAI, and PydanticAI tool pipelines with zero runtime dependencies.
+
+## API Reference
+
+- [HTTP API Reference](https://paremcp.dev/docs/http-api.md): Complete wire specification for api.paremcp.dev — endpoints, headers, JSON envelope mode, telemetry headers, billing routes, and error codes.
+
+## Autonomous Agents
+
+- [Autonomous Agents (x402)](https://paremcp.dev/docs/x402-autonomous.md): Zero-account HTTP 402 (x402 v2) micro-session billing on Base USDC so headless AI agents and swarms can self-fund PareMCP autonomously.
+
+## Deep Dive
+
+- [Compression Engine](https://paremcp.dev/docs/compression-engine.md): How PareMCP's two-stage deterministic pruner and schema-cached field projector achieve 70-90% token cuts in under 25ms.
+
+## Trust & Operations
+
+- [Security & Zero-Retention](https://paremcp.dev/docs/security-privacy.md): Architectural security review guide covering local credential isolation, zero payload retention, anonymized key-tree caching, and telemetry boundaries.
+- [Troubleshooting & Agent Recipes](https://paremcp.dev/docs/troubleshooting.md): Diagnose fail-open bypasses, tune timeouts and formats, preserve prompt caches, and copy ready-to-use agent instructions.

@@ -17,7 +17,10 @@ Guide for AI coding agents and human contributors working in the public **PareMC
 | `packages/mcp-ts/` | Primary TypeScript stdio MCP proxy, CLI (`wrap`, `init`, `unwrap`, `login`, `stats`), and thin SDK | npm: `pare-mcp-proxy` |
 | `packages/mcp-py/` | Lightweight Python stdio MCP proxy (`uvx pare-mcp-proxy`) and `@pare_tool` decorator | PyPI: `pare-mcp-proxy` |
 | `benchmarks/` | Reproducible top-15 MCP server compression fixtures, runner (`run_benchmarks.py`), `RESULTS.md`, and terminal demo script | Open-source proof |
-| `site/` | Zero-build static landing site, live browser playground, self-serve key/Stripe UI, Privacy Policy, and Terms of Service | `https://paremcp.dev` (S3 + CloudFront) |
+| `site/` | Static landing site, generated docs (`site/docs/`, `llms.txt`, `llms-full.txt`, `openapi.json`), live playground, Privacy Policy, and Terms of Service | `https://paremcp.dev` (S3 + CloudFront) |
+| `docs/pages/` | Modular Markdown source of truth for all public `paremcp.dev` documentation | Compiled into `site/docs/` & `llms*.txt` |
+| `docs/openapi.json` | OpenAPI 3.1 specification for `api.paremcp.dev` public endpoints | Compiled into `site/openapi.json` |
+| `scripts/build-docs.mjs` | Zero-dependency Node 22 docs compiler (`--check` enforced in CI) | Build tooling |
 | `server.json` | Official MCP Registry manifest (`dev.paremcp/pare-mcp-proxy`) | Official MCP Registry |
 | `docs/LAUNCH_CHECKLIST.md` | Release & directory submission runbook | Internal/docs |
 
@@ -39,6 +42,10 @@ Any change or PR **must preserve** these invariants:
    - Whenever MCP `structuredContent` is present, send `X-Pare-Structured: true` so the backend returns strictly valid JSON, and fail open to original `structuredContent` if `JSON.parse()` fails.
 6. **Package name & version parity**:
    - npm (`packages/mcp-ts/package.json`), PyPI (`packages/mcp-py/pyproject.toml`, `packages/mcp-py/pare_mcp/__init__.py`), and `server.json` must stay synchronized on package name **`pare-mcp-proxy`** and semver version.
+7. **Documentation Hygiene (Required on Major Changes)**:
+   - This repo is the **sole source of truth for all public documentation** on `paremcp.dev` (HTML docs, raw `.md` twins, `/llms.txt`, `/llms-full.txt`, and `/openapi.json`).
+   - Any major change to CLI commands/flags, SDK signatures, proxy behavior, benchmarks, or documented public HTTP contracts **must** update the corresponding source file(s) in `docs/pages/` (and `docs/openapi.json` if API-facing), then run `node scripts/build-docs.mjs` so generated files under `site/` stay in sync.
+   - Never edit generated files in `site/docs/*.html`, `site/docs/*.md`, `site/llms*.txt`, or `site/openapi.json` by hand — edit `docs/pages/*.md`, `docs/openapi.json`, or `scripts/build-docs.mjs` and rebuild.
 
 ## HTTP Contract with `api.paremcp.dev`
 
@@ -73,8 +80,11 @@ uv venv .venv && uv pip install --python .venv/bin/python -e ".[dev]"
 .venv/bin/pytest
 uv build
 
-# 3. Static site syntax check
+# 3. Docs build, freshness check & static site syntax check
+node scripts/build-docs.mjs
+node scripts/build-docs.mjs --check
 node --check site/app.js
+node --check site/docs.js
 
 # 4. Reproducible 15-server benchmarks (against live API)
 python3 benchmarks/run_benchmarks.py --api-url=https://api.paremcp.dev
@@ -82,7 +92,7 @@ python3 benchmarks/run_benchmarks.py --api-url=https://api.paremcp.dev
 
 ## CI & Publishing
 
-- **CI** (`.github/workflows/ci.yml`): Runs TypeScript typecheck/build/vitest and Python ruff/pytest on every push and PR.
+- **CI** (`.github/workflows/ci.yml`): Runs TypeScript typecheck/build/vitest, Python ruff/pytest, and `node scripts/build-docs.mjs --check` + JS syntax checks on every push and PR.
 - **Publishing** (`.github/workflows/publish.yml`): Triggered on `v*` git tags. Uses **zero-token OIDC Trusted Publishing** for both npm (`npm publish --provenance --access public`) and PyPI (`pypa/gh-action-pypi-publish`).
 - **Release checklist**: Bump version in `packages/mcp-ts/package.json`, `packages/mcp-py/pyproject.toml`, `packages/mcp-py/pare_mcp/__init__.py`, and `server.json`, merge to `main`, then push tag `vX.Y.Z`.
 - **Site updates**: Changes under `site/` are synced to `https://paremcp.dev` via `sync-site.yml` in `paremcp/pare-engine`.

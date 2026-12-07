@@ -1,0 +1,960 @@
+# PareMCP — Complete Technical Documentation
+
+> Source index: https://paremcp.dev/llms.txt
+> OpenAPI spec: https://paremcp.dev/openapi.json
+> Production API: https://api.paremcp.dev
+---
+
+# Quickstart
+
+> Cut MCP tool output tokens by 70-90% in under 30 seconds with Claude Code, Cursor, Windsurf, Python, or direct HTTP.
+
+Canonical HTML: https://paremcp.dev/docs/quickstart.html
+Full Docs Index: https://paremcp.dev/llms.txt
+
+PareMCP sits between your AI agent and bloated upstream tools (GitHub, Jira, Confluence, Playwright, Stripe, Slack, Postgres) and strips 70–90% of redundant metadata in ~6ms before it enters your LLM context window.
+
+> [!IMPORTANT]
+> **Credentials stay strictly local.** `pare-mcp-proxy` spawns your upstream MCP servers on your machine and forwards *only* raw tool response payloads to `https://api.paremcp.dev/v1/pare`. Payloads are pruned in volatile memory with zero retention.
+
+## 1. Get a Free API Key (2,500 Calls/Month)
+
+You can issue a free API key immediately from the homepage at [paremcp.dev/#billing](https://paremcp.dev/#billing), or programmatically with a single `curl` call:
+
+```bash
+curl -sS -X POST https://api.paremcp.dev/v1/accounts/signup \
+  -H "Content-Type: application/json" \
+  -d '{"email":"you@company.dev"}'
+```
+
+Response (`201 Created`):
+
+```json
+{
+  "account_id": "acct_8f3a1c2d9e4b7a10",
+  "api_key": "pare_live_...",
+  "free_monthly_calls": 2500,
+  "note": "Save this API key now — PareMCP stores only a one-way SHA-256 hash."
+}
+```
+
+> [!TIP]
+> **Autonomous agent with no account?** Skip signup entirely and settle $0.05 USDC on Base via [HTTP 402 (x402 v2)](https://paremcp.dev/docs/x402-autonomous.md) to mint an instant 250-call bearer token.
+
+## 2. Auto-Wrap Claude Code, Cursor, Windsurf, or Claude Desktop
+
+Save your API key once and let `pare-mcp-proxy` wrap your existing stdio MCP configs automatically. It writes a `.pare.bak` backup before modifying any file and is 100% reversible:
+
+```bash
+npx -y pare-mcp-proxy login pare_live_...
+npx -y pare-mcp-proxy init
+```
+
+Restart your IDE or agent host, run a few MCP tool calls, and inspect your cumulative savings:
+
+```bash
+npx -y pare-mcp-proxy stats
+```
+
+To roll back cleanly at any time:
+
+```bash
+npx -y pare-mcp-proxy unwrap
+```
+
+## 3. Manual MCP Server Wrapping
+
+Prefer to edit your MCP config file directly (or wrap a single server)? Prefix any stdio MCP command with `npx -y pare-mcp-proxy wrap --`:
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "pare-mcp-proxy",
+        "wrap",
+        "--",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "PARE_API_KEY": "pare_live_...",
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_..."
+      }
+    }
+  }
+}
+```
+
+### Python (`uvx`) MCP Proxy
+
+For Python-native environments (`>= 3.11`, zero dependencies):
+
+```bash
+PARE_API_KEY=pare_live_... uvx pare-mcp-proxy wrap -- uvx mcp-server-postgres postgresql://...
+```
+
+## 4. Direct HTTP Verification
+
+Confirm the compression API end-to-end and inspect the `X-Pare-*` telemetry headers:
+
+```bash
+curl -i -sS https://api.paremcp.dev/v1/pare \
+  -H "Authorization: Bearer pare_live_..." \
+  -H "Content-Type: application/json" \
+  -H "X-Pare-Tool: github:list_pull_requests" \
+  -H "X-Agent-Intent: open PR numbers, titles, and authors" \
+  -d '[{"number":42,"title":"Fix auth retry","state":"open","node_id":"PR_kwDO123","avatar_url":"https://avatars.githubusercontent.com/u/1","followers_url":"https://api.github.com/users/a/followers","user":{"login":"alice","site_admin":false,"gravatar_id":""},"_links":{"self":{"href":"https://api.github.com/pulls/42"}}}]'
+```
+
+Look for these response headers:
+
+```text
+X-Pare-Tokens-Original: 112
+X-Pare-Tokens-Returned: 24
+X-Pare-Saved-Pct: 78.6%
+X-Pare-Est-Savings-USD: $0.000264
+X-Pare-Cache-Status: DETERMINISTIC
+X-Pare-Latency-Ms: 4.18
+X-Pare-Format-Used: compact
+```
+
+## Next Steps
+
+- Power-user CLI flags, config paths, and fail-open behavior: [CLI & Stdio Proxy](https://paremcp.dev/docs/cli-and-proxy.md)
+- LangGraph, CrewAI, PydanticAI, and Node/TS SDKs: [SDKs & Agent Frameworks](https://paremcp.dev/docs/sdk-and-frameworks.md)
+- Complete HTTP endpoints, headers, and error codes: [HTTP API Reference](https://paremcp.dev/docs/http-api.md)
+- Zero-account autonomous billing: [Autonomous Agents (x402)](https://paremcp.dev/docs/x402-autonomous.md)
+
+---
+
+# CLI & Stdio Proxy
+
+> Complete reference for pare-mcp-proxy (Node.js and Python), CLI commands, flags, environment variables, config discovery, and fail-open guarantees.
+
+Canonical HTML: https://paremcp.dev/docs/cli-and-proxy.html
+Full Docs Index: https://paremcp.dev/llms.txt
+
+Both `pare-mcp-proxy` clients (npm for Node.js `>= 20` and PyPI for Python `>= 3.11`) are **zero-dependency, ~100–150 line transparent stdio proxies**. They contain zero local pruning logic or tokenizers so `npx -y pare-mcp-proxy` cold-starts in `< 150ms` and `uvx pare-mcp-proxy` installs in milliseconds.
+
+## Commands
+
+| Command | Node (`npx`) | Python (`uvx`) | Description |
+| --- | :---: | :---: | --- |
+| `wrap [flags] -- <cmd> [args...]` | Yes | Yes | Spawn an upstream stdio MCP server and pare `tools/call` responses |
+| `login <api-key> [--api-url=<url>]` | Yes | — | Persist credentials to `~/.paremcp/config.json` (`0600` permissions) |
+| `init [--config=<path>] [--server=<name>]` | Yes | — | Auto-wrap stdio MCP servers in discovered IDE configs (with `.pare.bak` backup) |
+| `unwrap [--config=<path>]` | Yes | — | Restore original `command` and `args` cleanly from wrapped MCP configs |
+| `stats` | Yes | — | Print cumulative pared calls, tokens saved, estimated USD saved, and cache hits |
+
+## `wrap` Flags
+
+Pass flags **before** the `--` separator so they are parsed by `pare-mcp-proxy` rather than forwarded to the upstream MCP server:
+
+```bash
+npx -y pare-mcp-proxy wrap \
+  --format=compact \
+  --timeout=1500 \
+  --inject-intent \
+  -- npx -y @modelcontextprotocol/server-github
+```
+
+| Flag | Values | Default | Behavior |
+| --- | --- | --- | --- |
+| `--format=<fmt>` | `compact`, `json`, `markdown` | Auto-adaptive (`compact` for text blocks, `json` for `structuredContent`) | Sets `X-Pare-Format` on outbound `/v1/pare` requests |
+| `--inject-intent` | boolean flag | `false` | Adds optional `_pare_intent` string property to every tool's `inputSchema` in `tools/list` |
+| `--timeout=<ms>` | positive integer (ms) | `1500` | Strict fail-open abort timeout per `/v1/pare` call |
+| `--api-url=<url>` | HTTPS/HTTP base URL | `https://api.paremcp.dev` | Override API base URL (e.g., staging `https://api.dev.paremcp.dev` or local dev server) |
+
+> [!NOTE]
+> The Python CLI (`uvx pare-mcp-proxy wrap`) accepts the exact same `--format=`, `--inject-intent`, `--timeout=` (in milliseconds), and `--api-url=` flags.
+
+## Environment Variables & Local Files
+
+Precedence order for authentication and endpoint resolution:
+
+1. Explicit CLI flag (`--api-url=...`)
+2. Process environment variables
+3. Saved config in `$PARE_HOME/config.json` (defaults to `~/.paremcp/config.json`, Node CLI)
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `PARE_API_KEY` | Bearer API key (`pare_live_...` or `pare_x402_...` session token) | Value from `~/.paremcp/config.json` |
+| `PARE_API_URL` | Base URL for PareMCP API | `https://api.paremcp.dev` |
+| `PARE_PAYMENT_SIGNATURE` | Base64-encoded x402 v2 `PAYMENT-SIGNATURE` header for headless payment | Unset |
+| `PARE_HOME` | Directory storing `config.json` and `stats.json` (Node CLI) | `~/.paremcp` |
+
+### Auto-Discovered IDE Configs (`init` / `unwrap`)
+
+When `--config=<path>` is omitted, `pare-mcp-proxy init` scans these standard MCP config locations:
+
+- `~/.claude.json` (Claude Code)
+- `~/.cursor/mcp.json` (Cursor)
+- `~/.codeium/windsurf/mcp_config.json` (Windsurf)
+- `~/Library/Application Support/Claude/claude_desktop_config.json` (Claude Desktop, macOS)
+- `~/.config/Claude/claude_desktop_config.json` (Claude Desktop, Linux)
+
+Filter to specific servers with repeatable `--server=<name>` flags:
+
+```bash
+npx -y pare-mcp-proxy init --server=github --server=jira
+```
+
+## Protocol & Safety Guarantees
+
+### 1. Strict Fail-Open Contract
+If `api.paremcp.dev` times out (`1500ms` default), encounters a network error, or returns any non-`200` status (`401`, `402`, `413`, `429`, `5xx`), `pare-mcp-proxy` returns the **untouched upstream tool output**. Your agent workflow never fails because of compression.
+
+### 2. Short-Payload & Error Bypass
+- Payloads shorter than **120 characters** are returned immediately without a network call.
+- MCP tool responses with `"isError": true` are passed through unmodified so stack traces and error messages stay intact.
+
+### 3. Prompt-Cache Preservation (`tools/list`)
+By default, `pare-mcp-proxy` passes `tools/list` responses through **byte-for-byte unchanged**. Modifying tool schemas invalidates LLM provider prompt-prefix caches, so `_pare_intent` injection is strictly opt-in via `--inject-intent`.
+
+When `--inject-intent` is enabled:
+1. `pare-mcp-proxy` appends `_pare_intent` (`type: "string"`) to each tool's `inputSchema.properties`.
+2. On `tools/call`, `pare-mcp-proxy` extracts `_pare_intent` into the `X-Agent-Intent` HTTP header and **strips `_pare_intent` from `params.arguments`** before forwarding the JSON-RPC message to the upstream MCP server (so strict upstream schemas never reject unknown parameters).
+
+### 4. MCP `structuredContent` Safety
+When an upstream MCP tool returns `result.structuredContent`, the proxy sends `X-Pare-Structured: true`, forcing `api.paremcp.dev` to emit strictly valid JSON. The proxy parses the response with `JSON.parse()` / `json.loads()` and fails open to the original `structuredContent` if parsing ever fails.
+
+---
+
+# SDKs & Agent Frameworks
+
+> Embed PareMCP directly into TypeScript, Python, LangGraph, CrewAI, and PydanticAI tool pipelines with zero runtime dependencies.
+
+Canonical HTML: https://paremcp.dev/docs/sdk-and-frameworks.html
+Full Docs Index: https://paremcp.dev/llms.txt
+
+If your agent calls REST APIs, databases, or custom Python/TypeScript functions directly (outside stdio MCP), import the zero-dependency client SDKs from `pare-mcp-proxy`.
+
+## TypeScript / Node.js SDK
+
+Install `pare-mcp-proxy` (Node `>= 20`, ESM, zero runtime dependencies):
+
+```bash
+npm install pare-mcp-proxy
+```
+
+### `parePayload(payload, options?)`
+
+```ts
+import { parePayload } from "pare-mcp-proxy";
+
+const rawJson = await fetchGithubPullRequests("paremcp/pare-mcp");
+
+const result = await parePayload(rawJson, {
+  tool: "github:list_pull_requests",
+  intent: "open PR numbers, titles, authors, and html_url",
+  format: "compact",
+  timeoutMs: 1500,
+});
+
+console.log(result.text); // Compressed payload (or original rawJson on fail-open)
+if (result.pared && result.stats) {
+  console.log(
+    `Saved ${result.stats.savedPct}% (${result.stats.tokensOriginal} -> ${result.stats.tokensReturned} tokens)`
+  );
+}
+```
+
+#### `PareOptions`
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `apiKey` | `string` | `process.env.PARE_API_KEY` | Bearer key (`pare_live_...` or `pare_x402_...`) |
+| `apiUrl` | `string` | `process.env.PARE_API_URL` or `https://api.paremcp.dev` | API base URL |
+| `paymentSignature` | `string` | `process.env.PARE_PAYMENT_SIGNATURE` | Optional x402 v2 payment proof |
+| `tool` | `string` | — | Source tool identifier (`X-Pare-Tool`) for schema cache scoping |
+| `intent` | `string` | — | Natural-language field focus hint (`X-Agent-Intent`) |
+| `format` | `"compact" \| "json" \| "markdown"` | Server auto-adaptive | Desired output format (`X-Pare-Format`) |
+| `structured` | `boolean` | `false` | Forces strictly valid JSON (`X-Pare-Structured: true`) |
+| `contentType` | `string` | `"application/json"` | Request `Content-Type` (`text/html`, `text/plain`, etc.) |
+| `timeoutMs` | `number` | `1500` | Fail-open abort timeout in milliseconds |
+
+#### `PareResponse`
+
+```ts
+export interface PareResponse {
+  text: string;           // Pared output, or untouched original payload on fail-open
+  pared: boolean;         // true if compressed by API; false if bypassed or failed open
+  stats?: {
+    tokensOriginal: number;
+    tokensReturned: number;
+    savedPct: number;
+    estSavingsUsd: number;
+    cacheStatus: string;  // "DETERMINISTIC" | "HIT" | "MISS"
+    latencyMs: number;
+  };
+}
+```
+
+### Programmatic Stdio Proxy
+
+You can also embed the stdio proxy inside custom Node MCP harnesses using `runStdioProxy`:
+
+```ts
+import { runStdioProxy } from "pare-mcp-proxy";
+
+const exitCode = await runStdioProxy({
+  command: "npx",
+  args: ["-y", "@modelcontextprotocol/server-github"],
+  apiKey: process.env.PARE_API_KEY,
+  format: "compact",
+  injectIntent: false,
+  timeoutMs: 1500,
+});
+```
+
+---
+
+## Python SDK (`pare-mcp-proxy`)
+
+Install via `pip` or `uv` (Python `>= 3.11`, stdlib-only, zero runtime dependencies):
+
+```bash
+pip install pare-mcp-proxy
+# or
+uv add pare-mcp-proxy
+```
+
+### `@pare_tool` Decorator (Sync & Async)
+
+`@pare_tool` works transparently on both synchronous and `async def` functions that return `str`, `dict`, or `list`:
+
+```python
+from pare_mcp import pare_tool
+
+@pare_tool(intent="return open PR numbers, titles, and authors")
+def list_open_prs(repo: str) -> list[dict]:
+    return github_client.get_pulls(repo, state="open")
+
+@pare_tool(intent="issue keys, summaries, and statuses", fmt="compact")
+async def search_jira_sprint(jql: str) -> dict:
+    return await jira_client.search(jql)
+```
+
+### `pare_payload(...)` Direct Function
+
+```python
+from pare_mcp import pare_payload
+
+slim = pare_payload(
+    raw_dict_or_str,
+    tool="stripe:list_charges",
+    intent="charge ids, amounts, currencies, and failure_message",
+    fmt="json",
+    structured=True,
+    timeout_seconds=1.5,
+)
+```
+
+---
+
+## Framework Recipes
+
+### LangGraph / LangChain
+
+Place `@pare_tool` **under** `@tool` so LangChain inspects the tool signature while PareMCP slims the return value:
+
+```python
+from langchain_core.tools import tool
+from pare_mcp import pare_tool
+
+@tool
+@pare_tool(intent="issue id, title, state, and assignee login")
+def list_github_issues(owner: str, repo: str) -> list[dict]:
+    """Fetch open GitHub issues for a repository."""
+    return fetch_issues_from_github(owner, repo)
+```
+
+### CrewAI
+
+```python
+from crewai.tools import tool
+from pare_mcp import pare_tool
+
+@tool("Search Confluence Pages")
+@pare_tool(intent="page ids, titles, space keys, and webui links")
+def search_confluence(query: str) -> dict:
+    """Search internal engineering docs in Confluence."""
+    return confluence_api.search(query)
+```
+
+### PydanticAI
+
+```python
+from pydantic_ai import Agent
+from pare_mcp import pare_tool
+
+agent = Agent("anthropic:claude-sonnet-4-0")
+
+@agent.tool_plain
+@pare_tool(intent="sentry issue id, title, count, and culprit")
+async def get_recent_sentry_errors(project: str) -> list[dict]:
+    return await sentry_client.list_issues(project)
+```
+
+> [!TIP]
+> When your framework expects a parsed Python `dict` or `list` rather than a compact string (for example, a Pydantic return schema), call `pare_payload(..., structured=True)` and `json.loads()` the output — falling back to the raw object if parsing fails.
+
+---
+
+# HTTP API Reference
+
+> Complete wire specification for api.paremcp.dev — endpoints, headers, JSON envelope mode, telemetry headers, billing routes, and error codes.
+
+Canonical HTML: https://paremcp.dev/docs/http-api.html
+Full Docs Index: https://paremcp.dev/llms.txt
+
+PareMCP exposes a stateless HTTPS API in AWS `us-east-1`. A machine-readable OpenAPI 3.1 schema is published at [`/openapi.json`](/openapi.json).
+
+- **Production Base URL**: `https://api.paremcp.dev`
+- **Development / Sandbox Base URL**: `https://api.dev.paremcp.dev` (Base Sepolia testnet for x402)
+
+## Authentication
+
+Pass credentials on authenticated endpoints via one of two mechanisms:
+
+1. **Developer API Key** (2,500 free calls/month, then $0.0002/call from prepaid balance):
+   ```http
+   Authorization: Bearer pare_live_...
+   ```
+2. **Autonomous Agent x402 v2**:
+   - First call: `PAYMENT-SIGNATURE: <base64-x402-payload>` (settles $0.05 USDC for 250 calls)
+   - Subsequent 249 calls: `Authorization: Bearer pare_x402_...` (from `X-Pare-Session-Token`)
+
+See [Autonomous Agents (x402)](https://paremcp.dev/docs/x402-autonomous.md) for the full 402 flow.
+
+---
+
+## `POST /v1/pare`
+
+Compress a raw JSON, HTML, or plain-text payload in memory with zero retention.
+
+### Request Headers
+
+| Header | Required | Values / Format | Description |
+| --- | :---: | --- | --- |
+| `Authorization` | Conditional | `Bearer pare_live_...` or `Bearer pare_x402_...` | Required unless settling via `PAYMENT-SIGNATURE` |
+| `PAYMENT-SIGNATURE` | Conditional | Base64 x402 v2 payload | Settles a 250-call bundle inline and consumes call #1 |
+| `Content-Type` | Recommended | `application/json`, `text/html`, `text/plain`, or `application/vnd.pare.envelope+json` | Guides payload detection (sniffs JSON/HTML automatically if omitted) |
+| `X-Pare-Tool` | Optional | e.g. `github:list_pull_requests` | Scopes Stage 2 schema cache keys per tool |
+| `X-Agent-Intent` | Optional | Free-text field hint (alias: `X-Pare-Intent`) | Protects mentioned keys in Stage 1 and enables Stage 2 field projection |
+| `X-Pare-Format` | Optional | `compact` (default), `json`, `markdown` | Output serialization format |
+| `X-Pare-Structured` | Optional | `true` / `1` / `yes` | Forces strictly valid JSON output (`application/json`), overriding `X-Pare-Format` |
+
+### Request Body Modes
+
+#### Mode 1: Raw Payload Body (Default — Fastest)
+Send the raw JSON, HTML, or text directly as the HTTP body:
+
+```bash
+curl -sS https://api.paremcp.dev/v1/pare \
+  -H "Authorization: Bearer pare_live_..." \
+  -H "Content-Type: application/json" \
+  -H "X-Pare-Tool: jira:search_issues" \
+  -H "X-Agent-Intent: issue key, summary, status name, and assignee displayName" \
+  --data-binary @jira_response.json
+```
+
+#### Mode 2: Pare JSON Envelope (`application/vnd.pare.envelope+json`)
+Useful for HTTP clients or low-code workflows that prefer passing metadata in the JSON body instead of custom headers:
+
+```bash
+curl -sS https://api.paremcp.dev/v1/pare \
+  -H "Authorization: Bearer pare_live_..." \
+  -H "Content-Type: application/vnd.pare.envelope+json" \
+  -d '{
+    "payload": {"issues": [{"key": "ENG-101", "self": "https://..."}]},
+    "tool": "jira:search_issues",
+    "intent": "key and summary",
+    "format": "json",
+    "structured": true,
+    "content_type": "application/json"
+  }'
+```
+
+Explicit HTTP headers take precedence over envelope fields when both are supplied.
+
+### Response (`200 OK`)
+
+- **Body**: The compressed payload (`text/plain; charset=utf-8` for `compact`/`markdown`, `application/json` for `json`).
+- **Token-Expansion Guard**: For non-`json` formats, if the formatted output would ever exceed the original token count, PareMCP returns the original text unchanged so compression never makes context larger.
+
+#### Response Headers
+
+| Header | Example | Description |
+| --- | --- | --- |
+| `X-Pare-Tokens-Original` | `17527` | Original `cl100k_base` token count |
+| `X-Pare-Tokens-Returned` | `1697` | Returned `cl100k_base` token count |
+| `X-Pare-Saved-Pct` | `90.3%` | Percentage of tokens removed |
+| `X-Pare-Est-Savings-USD` | `$0.047490` | Estimated downstream LLM input savings (reference $3.00 / 1M tokens) |
+| `X-Pare-Cache-Status` | `DETERMINISTIC` \| `HIT` \| `MISS` | Pipeline path executed (`HIT`/`MISS` for Stage 2 JMESPath cache) |
+| `X-Pare-Latency-Ms` | `6.42` | Server-side processing latency in milliseconds |
+| `X-Pare-Format-Used` | `compact` \| `json` \| `markdown` | Final output format emitted |
+| `X-Pare-Request-Id` | `a1b2c3d4e5f6` | Ephemeral request trace ID |
+| `X-Pare-Session-Token` | `pare_x402_...` | Returned when minting a new x402 session inline |
+| `X-Pare-Session-Calls-Remaining` | `249` | Remaining calls on an active x402 micro-session |
+| `PAYMENT-RESPONSE` | Base64 JSON | Standard x402 v2 on-chain settlement receipt |
+
+---
+
+## `GET /v1/health`
+
+Unauthenticated health probe returning service version, environment, and AWS region.
+
+```json
+{
+  "status": "ok",
+  "service": "pare-engine",
+  "version": "0.1.0",
+  "env": "prod",
+  "region": "us-east-1"
+}
+```
+
+---
+
+## `POST /v1/accounts/signup`
+
+Issue a free developer API key (2,500 calls/month). One account per canonical email address.
+
+**Request:**
+```json
+{ "email": "dev@example.com" }
+```
+
+**Responses:**
+- `201 Created`: `{ "account_id", "api_key", "free_monthly_calls", "note" }`
+- `400 Bad Request`: `{"error": "invalid_email", "message": "..."}`
+- `409 Conflict`: `{"error": "account_exists", "message": "..."}`
+
+---
+
+## `GET /v1/accounts/me`
+
+Inspect live free-tier usage and prepaid credit balance for the bearer API key.
+
+**Headers**: `Authorization: Bearer pare_live_...`
+
+**Response (`200 OK`):**
+```json
+{
+  "account_id": "acct_8f3a1c2d9e4b7a10",
+  "free_calls_used": 412,
+  "free_monthly_calls": 2500,
+  "free_calls_remaining": 2088,
+  "credit_balance_usd": 5.0,
+  "paid_calls_remaining": 25000
+}
+```
+
+---
+
+## `POST /v1/billing/checkout`
+
+Create a one-time Stripe Checkout Session to top up non-expiring prepaid credits ($0.0002/call).
+
+**Headers**: `Authorization: Bearer pare_live_...`
+
+**Request:**
+```json
+{ "pack": "5" }
+```
+
+Supported `pack` values: `"5"` (25,000 calls), `"25"` (125,000 calls), `"100"` (500,000 calls).
+
+**Response (`200 OK`):**
+```json
+{
+  "session_id": "cs_live_...",
+  "checkout_url": "https://checkout.stripe.com/c/pay/...",
+  "amount_cents": 500
+}
+```
+
+---
+
+## `POST /v1/billing/x402-session`
+
+Explicitly mint a 250-call x402 micro-session bearer token without sending a payload yet.
+
+- Without `PAYMENT-SIGNATURE`: returns `402 Payment Required` with the `PAYMENT-REQUIRED` header and JSON challenge body.
+- With valid `PAYMENT-SIGNATURE`: settles $0.05 USDC and returns `200 OK` with `PAYMENT-RESPONSE` header and:
+
+```json
+{
+  "session_id": "x402_...",
+  "token": "pare_x402_...",
+  "calls_remaining": 250,
+  "expires_at": 1796774400,
+  "transaction": "0x...",
+  "network": "eip155:8453",
+  "payer": "0x..."
+}
+```
+
+---
+
+## Limits & Error Codes
+
+- **Max Payload Size**: `1,048,576` bytes (1 MiB), enforced before parsing or billing deduction.
+- **Stage 2 Schema Tree Cap**: `4,096` bytes (anonymized key-tree only).
+- **Stage 2 Minimum Payload**: `1,500` bytes (smaller payloads complete in Stage 1 deterministically).
+
+| Status | `error` Code | Cause | Recommended Client Behavior |
+| --- | --- | --- | --- |
+| `400` | `empty_payload`, `invalid_envelope`, `invalid_email`, `invalid_pack`, `invalid_json` | Malformed request | Fix request formatting (or fail open in proxy) |
+| `401` | `unauthorized` | Invalid API key | Re-check `PARE_API_KEY`; proxies fail open |
+| `402` | `payment_required` | Unauthenticated (with x402 enabled), quota exhausted, or expired x402 session | Inspect `PAYMENT-REQUIRED` header to pay via x402, top up credits, or fail open |
+| `404` | `not_found` | Unknown route or method | Check base URL and `/v1/...` path |
+| `409` | `account_exists` | Email already registered | Use existing API key |
+| `413` | `payload_too_large` | Body exceeds 1 MiB cap | Chunk/paginate upstream query; proxies fail open |
+| `502` | `stripe_error` | Upstream Stripe API failure on checkout creation | Retry with backoff |
+| `503` | `x402_not_configured`, `billing_not_configured` | Billing integration disabled in target environment | Use API key or check environment |
+
+---
+
+# Autonomous Agents (x402)
+
+> Zero-account HTTP 402 (x402 v2) micro-session billing on Base USDC so headless AI agents and swarms can self-fund PareMCP autonomously.
+
+Canonical HTML: https://paremcp.dev/docs/x402-autonomous.html
+Full Docs Index: https://paremcp.dev/llms.txt
+
+Autonomous agents, CI bots, and multi-agent swarms do not need an email address, OAuth login, or credit card to use PareMCP. `api.paremcp.dev` implements standard **HTTP 402 (`x402` v2)** with **micro-session bundles** so agents pay once on-chain and burn down 250 calls off-chain at `< 15ms` latency.
+
+## Economics & Networks
+
+| Parameter | Production (`api.paremcp.dev`) | Development (`api.dev.paremcp.dev`) |
+| --- | --- | --- |
+| Protocol | x402 v2 (`exact` scheme, EIP-3009) | x402 v2 (`exact` scheme, EIP-3009) |
+| CAIP-2 Network | `eip155:8453` (Base Mainnet) | `eip155:84532` (Base Sepolia) |
+| USDC Asset | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | `0x036CbD53842c5426634e7929541eC2318f3dCF7e` |
+| EIP-712 Domain | `name: "USD Coin"`, `version: "2"` | `name: "USDC"`, `version: "2"` |
+| Bundle Price | `$0.05` USDC (`50000` atomic units, 6 decimals) | `$0.05` USDC (`50000` atomic units) |
+| Calls per Bundle | `250` calls (`$0.0002` / call) | `250` calls (`$0.0002` / call) |
+| Session TTL | 24 hours (`86400` seconds) | 24 hours (`86400` seconds) |
+
+> [!TIP]
+> **Why 250-call micro-sessions instead of per-request on-chain settlement?** Settling `$0.05` once eliminates per-call blockchain latency (calls #2–#250 run off-chain in `< 15ms`) and keeps per-call unit economics at `$0.0002` even when compressing small payloads.
+
+## 3-Step Autonomous Protocol
+
+### Step 1: Discover Payment Requirements (`402 Payment Required`)
+
+Send a request without `Authorization` to either `POST /v1/pare` or `POST /v1/billing/x402-session`:
+
+```bash
+curl -i -sS -X POST https://api.paremcp.dev/v1/billing/x402-session
+```
+
+The server responds with HTTP `402 Payment Required` and a Base64-encoded `PAYMENT-REQUIRED` header decoding to:
+
+```json
+{
+  "x402Version": 2,
+  "error": "PAYMENT-SIGNATURE header required to mint x402 session",
+  "resource": {
+    "url": "https://api.paremcp.dev/v1/billing/x402-session",
+    "description": "PareMCP compression (250-call x402 session bundle)",
+    "mimeType": "application/json"
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "50000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x...",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "bundle_calls": 250,
+        "session_ttl_seconds": 86400
+      }
+    }
+  ]
+}
+```
+
+### Step 2: Sign EIP-3009 Authorization & Settle
+
+Using any x402 v2 client (for example `@x402/fetch` or a wallet signer implementing EIP-3009 `transferWithAuthorization`), sign the `accepts[0]` requirement and send the Base64-encoded `PAYMENT-SIGNATURE` header to **either**:
+
+- **`POST /v1/billing/x402-session`** — mints a fresh `pare_x402_...` token with all `250` calls remaining.
+- **`POST /v1/pare`** — settles, compresses your payload immediately (consuming call #1), and returns `X-Pare-Session-Token` + `X-Pare-Session-Calls-Remaining: 249` + `PAYMENT-RESPONSE` in the same HTTP round-trip.
+
+Example mint response from `POST /v1/billing/x402-session` (`200 OK`):
+
+```json
+{
+  "session_id": "x402_4b1f9c...",
+  "token": "pare_x402_...",
+  "calls_remaining": 250,
+  "expires_at": 1796774400,
+  "transaction": "0x...",
+  "network": "eip155:8453",
+  "payer": "0x..."
+}
+```
+
+### Step 3: Reuse the HMAC Session Token for Calls #2–#250
+
+Cache the returned `pare_x402_...` token in memory and pass it as a standard Bearer token on subsequent `POST /v1/pare` calls:
+
+```bash
+curl -sS https://api.paremcp.dev/v1/pare \
+  -H "Authorization: Bearer pare_x402_..." \
+  -H "Content-Type: application/json" \
+  -H "X-Pare-Tool: github:list_pull_requests" \
+  --data-binary @payload.json
+```
+
+Each response includes:
+
+```text
+X-Pare-Session-Calls-Remaining: 248
+```
+
+When `X-Pare-Session-Calls-Remaining` reaches `0` (or the 24-hour TTL expires), the next call returns `402 Payment Required` with a fresh `PAYMENT-REQUIRED` header so your agent can seamlessly roll over to a new 250-call bundle.
+
+## Agent Loop Pattern (TypeScript)
+
+```ts
+let sessionToken: string | undefined = process.env.PARE_API_KEY;
+
+async function pareWithAutoRenew(payload: string, tool: string, intent?: string): Promise<string> {
+  const send = (headers: Record<string, string>) =>
+    fetch("https://api.paremcp.dev/v1/pare", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Pare-Tool": tool,
+        ...(intent ? { "X-Agent-Intent": intent } : {}),
+        ...headers,
+      },
+      body: payload,
+      signal: AbortSignal.timeout(3000),
+    });
+
+  let res = await send(sessionToken ? { Authorization: `Bearer ${sessionToken}` } : {});
+
+  if (res.status === 402) {
+    const paymentRequired = res.headers.get("payment-required");
+    if (!paymentRequired) return payload; // Fail open
+    const paymentSig = await signX402Payment(paymentRequired); // Your x402 v2 wallet signer
+    res = await send({ "PAYMENT-SIGNATURE": paymentSig });
+    const minted = res.headers.get("x-pare-session-token");
+    if (minted) sessionToken = minted;
+  }
+
+  return res.ok ? await res.text() : payload; // Always fail open
+}
+```
+
+> [!NOTE]
+> Replay protection is enforced server-side for 7 days per settled transaction/nonce. Always generate a fresh EIP-3009 nonce when renewing an expired or exhausted session.
+
+---
+
+# Compression Engine
+
+> How PareMCP's two-stage deterministic pruner and schema-cached field projector achieve 70-90% token cuts in under 25ms.
+
+Canonical HTML: https://paremcp.dev/docs/compression-engine.html
+Full Docs Index: https://paremcp.dev/llms.txt
+
+PareMCP uses a **two-stage architecture** engineered to deliver high compression ratios at single-digit millisecond latency without ever putting customer data inside an LLM prompt.
+
+## Stage 1: Deterministic Structural Pruner (~6ms Median)
+
+Every request first passes through Stage 1 — pure deterministic code with zero LLM calls:
+
+1. **JSON Noise-Key Pruning**: Strips universal API boilerplate keys (`_links`, `_expandable`, `node_id`, `etag`, `gravatar_id`, `avatar_url`, `avatarUrls`, `iconUrl`, `followers_url`, `following_url`, `gists_url`, `statuses_url`, `commits_url`, `site_admin`, `accountType`, `self`, etc.).
+2. **Intent-Aware Key Protection**: Any field name mentioned in `X-Agent-Intent` (for example, `diff_url` or `avatar_url`) is **automatically exempted** from default noise pruning so requested fields are never dropped.
+3. **Null & Empty Elision**: Drops `null` fields, empty strings `""`, empty arrays `[]`, and empty objects `{}` recursively while preserving meaningful `0` and `false` values where relevant.
+4. **Nested-Envelope Tabular Key-Hoisting**: Detects repeated homogeneous arrays (even inside envelopes like Jira's `issues[]`, Confluence's `results[]`, or Stripe's `data[]`) and hoists repeated keys into a single header row in `compact` format.
+5. **Malformed-JSON Recovery**: Handles truncated or lightly malformed JSON tool responses gracefully instead of crashing.
+6. **HTML-to-Markdown Distillation**: Strips `<script>`, `<style>`, `<svg>`, navigation chrome, and boilerplate attributes from HTML payloads (such as Playwright snapshots) and emits dense Markdown.
+
+### Output Formats (`X-Pare-Format`)
+
+| Format | Best For | Example Behavior |
+| --- | --- | --- |
+| `compact` (default) | LLM text blocks (`content[].text`) | Header-once tabular rows for arrays of objects; minimal punctuation; highest token reduction |
+| `json` | Programmatic consumers & MCP `structuredContent` | Strictly valid minified pruned JSON (`Content-Type: application/json`) |
+| `markdown` | Human-readable reports & HTML snapshots | Clean Markdown tables and headings |
+
+> [!IMPORTANT]
+> Setting `X-Pare-Structured: true` always forces `json` output regardless of `X-Pare-Format`. Both `pare-mcp-proxy` clients set this automatically whenever an MCP tool returns `structuredContent`.
+
+---
+
+## Stage 2: Anonymized Schema Cache & Intent Projection
+
+When **all** of the following hold on a JSON payload:
+- `X-Agent-Intent` is provided,
+- Payload size is at least `1,500` bytes, and
+- The anonymized key-tree fits within `4,096` bytes,
+
+PareMCP computes a deterministic cache key from `(X-Pare-Tool, anonymized_shape_hash, normalized_intent)` and checks its global JMESPath mask cache:
+
+| `X-Pare-Cache-Status` | What Happened | Typical Latency |
+| --- | --- | --- |
+| `DETERMINISTIC` | Stage 1 only (no intent, payload `< 1,500` bytes, HTML/text, or quota/timeout fallback) | `4–12 ms` |
+| `HIT` | Cached JMESPath projection mask applied directly in memory (zero LLM calls) | `5–15 ms` |
+| `MISS` | Cache miss: only the **anonymized key-type tree** (zero raw values) is sent to synthesize a reusable JMESPath mask, validated for size reduction, cached for 7 days, and applied | `250–900 ms` (first call only) |
+
+### Safety Guardrails on Stage 2
+- **Daily Synthesis Caps**: `25` cache-miss syntheses/day on the free tier and `500`/day on paid credit accounts (cache `HIT`s are unlimited).
+- **Strict Validation**: Synthesized masks are compiled, tested in memory, and **rejected** if invalid or if they fail to shrink the payload.
+- **Graceful Fallback**: If synthesis times out (`1.5s` server budget) or daily miss quota is reached, the request still succeeds `200 OK` with Stage 1 deterministic output.
+- **Token-Expansion Guard**: For `compact` and `markdown` outputs, if the formatted result ever exceeds the original `cl100k_base` token count, PareMCP returns the original payload untouched.
+
+## Reproducing the 15-Server Benchmarks
+
+All published benchmark numbers (70.8% average token reduction, 6.18ms median latency across 15 popular MCP servers) are open source in [`benchmarks/`](https://github.com/paremcp/pare-mcp/tree/main/benchmarks):
+
+```bash
+python3 benchmarks/run_benchmarks.py --api-url=https://api.paremcp.dev
+```
+
+---
+
+# Security & Zero-Retention
+
+> Architectural security review guide covering local credential isolation, zero payload retention, anonymized key-tree caching, and telemetry boundaries.
+
+Canonical HTML: https://paremcp.dev/docs/security-privacy.html
+Full Docs Index: https://paremcp.dev/llms.txt
+
+PareMCP is built to pass production security and InfoSec reviews without requiring teams to hand over upstream API tokens or store sensitive tool payloads in a third-party SaaS.
+
+## 1. Local Credential Boundary
+
+Upstream MCP servers always execute **inside your own environment** (developer laptop, CI runner, VPC, or container):
+
+```text
+[AI Agent / IDE]
+      | stdio (local)
+      v
+[pare-mcp-proxy]  --(local stdio)-->  [Upstream MCP Server] --(your secrets)--> [GitHub / Jira / DB]
+      |
+      | HTTPS POST /v1/pare (raw tool response payload ONLY; no upstream tokens)
+      v
+[api.paremcp.dev] (ephemeral Lambda memory in us-east-1; 0 bytes retained)
+```
+
+- GitHub PATs, Jira API tokens, Stripe keys, Slack tokens, and Postgres connection strings **never leave your host**.
+- The open-source wrappers (`packages/mcp-ts` and `packages/mcp-py`) are ~100–150 lines with zero runtime dependencies so security teams can audit every outbound `fetch` / `urlopen` call in minutes.
+
+## 2. Zero Payload Retention
+
+- Incoming payloads on `POST /v1/pare` are parsed, pruned, and serialized exclusively in volatile RAM inside ephemeral AWS Lambda execution environments in `us-east-1`.
+- Raw payload contents, string values, and upstream secrets are **never logged to CloudWatch, never written to DynamoDB or S3, and never used for model training**.
+
+## 3. Anonymized Stage 2 Schema Extraction
+
+When Stage 2 runs on a cache miss, PareMCP extracts a strict **key-type tree** (`<= 4,096` bytes, max depth 6, max 40 keys/object, max 3 sampled array elements):
+
+- **Zero values**: Every primitive value is replaced with its type label (`"str"`, `"int"`, `"float"`, `"bool"`, `"null"`).
+- **Dynamic/PII key collapsing**: Any object key matching a UUID, email address, numeric ID, 16+ char hex ID, HTTP(S) URL, length `> 64`, or non-identifier characters is replaced with `<dynamic_key>` before hashing or synthesis.
+- **Short TTL**: Only the resulting structural hash and deterministic JMESPath expression are cached in DynamoDB with a 7-day TTL.
+
+Example transformation before Stage 2 ever sees a schema:
+
+```json
+// Raw payload in memory (NEVER stored or sent to LLM):
+{
+  "users_by_email": {
+    "alice@acme.com": { "id": 9182, "token": "sk_secret_123", "role": "admin" }
+  }
+}
+
+// Anonymized structural key-tree:
+{
+  "users_by_email": {
+    "<dynamic_key>": { "id": "int", "token": "str", "role": "str" }
+  }
+}
+```
+
+## 4. Telemetry & Credential Storage
+
+Operational logs emit **only** whitelisted numeric and structural counters:
+- `request_id`, one-way hashed `account_hash`, anonymized `shape_hash`, `source_signature`, `payload_kind`, `format_used`, `cache_status`, `tokens_original`, `tokens_returned`, `saved_pct`, `latency_ms`, and `recovered_malformed_json`.
+- API keys are stored exclusively as one-way **SHA-256 hashes** (`pare_live_...` is shown once at signup and cannot be recovered).
+- Payment cards are handled solely by Stripe; x402 settlements verify signed EIP-3009 authorizations without storing user private keys.
+
+## 5. Self-Audit Checklist
+
+1. Inspect [`packages/mcp-ts/src/proxy.ts`](https://github.com/paremcp/pare-mcp/blob/main/packages/mcp-ts/src/proxy.ts) and [`sdk.ts`](https://github.com/paremcp/pare-mcp/blob/main/packages/mcp-ts/src/sdk.ts) to confirm zero third-party packages and exact outbound headers.
+2. Verify `tools/list` passthrough by omitting `--inject-intent`.
+3. Review our legal [Zero-Retention Privacy Policy](/privacy.html) and [Terms of Service](/terms.html).
+
+---
+
+# Troubleshooting & Agent Recipes
+
+> Diagnose fail-open bypasses, tune timeouts and formats, preserve prompt caches, and copy ready-to-use agent instructions.
+
+Canonical HTML: https://paremcp.dev/docs/troubleshooting.html
+Full Docs Index: https://paremcp.dev/llms.txt
+
+## Why Wasn't My Tool Output Compressed?
+
+Because `pare-mcp-proxy` always **fails open**, a bypassed or failed compression call leaves the upstream tool output untouched rather than throwing an error. Check these common causes in order:
+
+| Symptom | Likely Cause | Fix |
+| --- | --- | --- |
+| Small tool output returned verbatim | Client skips payloads `< 120` characters to avoid unnecessary network round-trips | Expected behavior — compression starts at 120+ chars |
+| Tool error response unchanged | MCP `result.isError === true` bypasses compression intentionally | Expected behavior — preserves full error diagnostics |
+| `pared: false` or `stats` not incrementing | Missing/invalid `PARE_API_KEY`, exhausted free quota (`402`), or timeout exceeded | Run `curl -H "Authorization: Bearer $PARE_API_KEY" https://api.paremcp.dev/v1/accounts/me` to verify key & balance |
+| Payload returned verbatim with `200 OK` | Token-expansion guard triggered (payload was already denser than formatted output) | Expected behavior — PareMCP never inflates token counts |
+| `413 payload_too_large` | Single tool output exceeded the `1 MiB` (`1,048,576` byte) cap | Paginate or narrow the upstream query (`per_page`, `limit`, date range) |
+| Stage 2 always `DETERMINISTIC` | Missing `X-Agent-Intent`, payload `< 1,500` bytes, HTML/text input, or daily miss cap reached | Supply `intent` (or `--inject-intent`) on JSON payloads `>= 1,500` bytes |
+
+## Tuning `--timeout`
+
+- Default timeout is `1500ms`.
+- Pure Stage 1 and Stage 2 cache `HIT` calls typically complete in `5–25ms` plus network RTT.
+- If you frequently trigger cold Stage 2 cache `MISS` mask syntheses on novel schemas (which take `250–900ms`), increasing `--timeout=2500` gives first-time misses headroom while still keeping fail-open protection tight.
+
+## Preserving LLM Prompt-Prefix Caches
+
+Modern LLM APIs (Anthropic, OpenAI, Gemini) cache the prompt prefix including tool definitions (`tools/list`).
+
+- **Default (Recommended)**: Leave `--inject-intent` **off**. `pare-mcp-proxy` leaves `tools/list` byte-for-byte identical, preserving 100% of prompt-cache hits while still giving you the full 70–90% Stage 1 deterministic token savings.
+- **When to enable `--inject-intent`**: Use it on high-bloat servers where you routinely need only 2–3 fields out of massive nested JSON objects and want Stage 2 intent projection.
+
+## Copy-Paste Agent Instructions (`AGENTS.md` / `CLAUDE.md`)
+
+Drop this concise block into any repository's `AGENTS.md` or `CLAUDE.md` so coding agents know how to integrate or query PareMCP with minimal tokens:
+
+```markdown
+## PareMCP Context Compression
+- Wrap noisy stdio MCP servers with `npx -y pare-mcp-proxy wrap -- <cmd> [args...]`.
+- For direct HTTP compression, POST raw JSON/HTML to `https://api.paremcp.dev/v1/pare` with `Authorization: Bearer $PARE_API_KEY`, `X-Pare-Tool`, and optional `X-Agent-Intent`.
+- Always send `X-Pare-Structured: true` when strict JSON output is required.
+- For autonomous no-account settlement, follow HTTP 402 (`x402` v2) using `PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` and cache `X-Pare-Session-Token` for 250 calls.
+- Machine-readable docs: https://paremcp.dev/llms.txt (index), https://paremcp.dev/llms-full.txt (full), https://paremcp.dev/openapi.json (API schema).
+```
+
+## Checking Account Status & Staging Environment
+
+Check remaining free calls and prepaid credits anytime:
+
+```bash
+curl -sS https://api.paremcp.dev/v1/accounts/me \
+  -H "Authorization: Bearer $PARE_API_KEY"
+```
+
+To test x402 flows on Base Sepolia testnet without spending mainnet USDC, point `--api-url` or `PARE_API_URL` to `https://api.dev.paremcp.dev`.

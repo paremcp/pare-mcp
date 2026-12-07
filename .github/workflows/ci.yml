@@ -34,3 +34,15 @@ jobs:
       - run: uv pip install --python .venv/bin/python -e ".[dev]"
       - run: .venv/bin/ruff check pare_mcp tests
       - run: .venv/bin/pytest
+
+  docs-and-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/build-docs.mjs --check
+      - run: node --check site/app.js
+      - run: node --check site/docs.js
+
