@@ -1,5 +1,5 @@
 {
-  "name": "paremcp-proxy",
+  "name": "pare-mcp-proxy",
   "version": "0.1.0",
   "description": "Paper-thin MCP proxy that cuts tool output token bloat by 70-90% via paremcp.dev",
   "license": "MIT",
@@ -8,7 +8,7 @@
     "access": "public"
   },
   "bin": {
-    "paremcp-proxy": "./dist/cli.js"
+    "pare-mcp-proxy": "./dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

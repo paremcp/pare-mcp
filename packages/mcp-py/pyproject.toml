@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "paremcp-proxy"
+name = "pare-mcp-proxy"
 version = "0.1.0"
 description = "Lightweight Python MCP proxy and @pare_tool middleware for paremcp.dev"
 readme = "README.md"
@@ -18,7 +18,7 @@ dev = [
 ]
 
 [project.scripts]
-paremcp-proxy = "pare_mcp.cli:main"
+pare-mcp-proxy = "pare_mcp.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["pare_mcp"]

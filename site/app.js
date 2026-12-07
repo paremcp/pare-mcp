@@ -36,7 +36,7 @@ const QUICKSTART_SNIPPETS = {
     "github": {
       "command": "npx",
       "args": [
-        "-y", "paremcp-proxy", "wrap", "--",
+        "-y", "pare-mcp-proxy", "wrap", "--",
         "npx", "-y", "@modelcontextprotocol/server-github"
       ],
       "env": {
@@ -48,11 +48,11 @@ const QUICKSTART_SNIPPETS = {
 }
 
 # Or auto-wrap your existing Claude Code / Cursor / Windsurf configs:
-# npx -y paremcp-proxy login pare_live_...
-# npx -y paremcp-proxy init
-# npx -y paremcp-proxy stats`,
+# npx -y pare-mcp-proxy login pare_live_...
+# npx -y pare-mcp-proxy init
+# npx -y pare-mcp-proxy stats`,
   python: `# Wrap any stdio MCP server with uvx:
-# uvx paremcp-proxy wrap -- uvx mcp-server-postgres postgresql://...
+# uvx pare-mcp-proxy wrap -- uvx mcp-server-postgres postgresql://...
 
 # Or decorate LangGraph / CrewAI / PydanticAI tools in 1 line:
 from pare_mcp import pare_tool

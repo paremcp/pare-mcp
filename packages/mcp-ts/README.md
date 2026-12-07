@@ -1,4 +1,4 @@
-# paremcp-proxy
+# pare-mcp-proxy
 
 Paper-thin, zero-dependency MCP stdio proxy that cuts tool output tokens by **70–90%** via [paremcp.dev](https://paremcp.dev).
 
@@ -10,7 +10,7 @@ Paper-thin, zero-dependency MCP stdio proxy that cuts tool output tokens by **70
     "github": {
       "command": "npx",
       "args": [
-        "-y", "paremcp-proxy", "wrap", "--",
+        "-y", "pare-mcp-proxy", "wrap", "--",
         "npx", "-y", "@modelcontextprotocol/server-github"
       ],
       "env": {
@@ -25,10 +25,10 @@ Paper-thin, zero-dependency MCP stdio proxy that cuts tool output tokens by **70
 Or auto-wrap existing IDE configs (reversible with `.pare.bak`):
 
 ```bash
-npx -y paremcp-proxy login pare_live_...
-npx -y paremcp-proxy init
-npx -y paremcp-proxy stats
-npx -y paremcp-proxy unwrap
+npx -y pare-mcp-proxy login pare_live_...
+npx -y pare-mcp-proxy init
+npx -y pare-mcp-proxy stats
+npx -y pare-mcp-proxy unwrap
 ```
 
 - **Credentials stay local**: Upstream MCP servers run on your machine; only raw tool output goes to `https://api.paremcp.dev/v1/pare`.

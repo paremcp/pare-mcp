@@ -23,14 +23,14 @@ import { DEFAULT_TIMEOUT_MS, type PareFormat } from "./sdk.js";
 function printHelp(): void {
   process.stdout.write(
     [
-      "paremcp-proxy — Cut MCP tool output tokens by 70-90% via paremcp.dev",
+      "pare-mcp-proxy — Cut MCP tool output tokens by 70-90% via paremcp.dev",
       "",
       "Usage:",
-      "  npx -y paremcp-proxy wrap [options] -- <mcp-command> [args...]",
-      "  npx -y paremcp-proxy init [--config=<path>] [--server=<name>]",
-      "  npx -y paremcp-proxy unwrap [--config=<path>]",
-      "  npx -y paremcp-proxy login <api-key> [--api-url=<url>]",
-      "  npx -y paremcp-proxy stats",
+      "  npx -y pare-mcp-proxy wrap [options] -- <mcp-command> [args...]",
+      "  npx -y pare-mcp-proxy init [--config=<path>] [--server=<name>]",
+      "  npx -y pare-mcp-proxy unwrap [--config=<path>]",
+      "  npx -y pare-mcp-proxy login <api-key> [--api-url=<url>]",
+      "  npx -y pare-mcp-proxy stats",
       "",
       "Wrap Options:",
       "  --format=compact|json|markdown  Output format (default: auto-adaptive compact)",

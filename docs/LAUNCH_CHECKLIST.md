@@ -3,7 +3,7 @@
 ## 1. Package Publishing (npm org `@pare-mcp` + PyPI `pare-mcp`)
 
 ```bash
-# TypeScript CLI (unscoped pare-mcp or paremcp-proxy)
+# TypeScript CLI (unscoped pare-mcp or pare-mcp-proxy)
 cd packages/mcp-ts
 npm run build && npm test
 npm publish --access public
@@ -17,7 +17,7 @@ uv publish
 ## 2. Ecosystem & Directory Listings
 
 - [ ] **Official MCP Registry**: Publish using [`server.json`](../server.json) via `mcp-publisher publish`.
-- [ ] **Smithery**: Submit `github.com/paremcp/pare-mcp` with `npx -y paremcp-proxy wrap -- ...`.
+- [ ] **Smithery**: Submit `github.com/paremcp/pare-mcp` with `npx -y pare-mcp-proxy wrap -- ...`.
 - [ ] **Glama & mcp.so**: Submit repository URL + link to `benchmarks/RESULTS.md`.
 - [ ] **x402scan / MPP Directory**: Register `https://api.paremcp.dev/v1/pare` and `/v1/billing/x402-session` (\$0.05 bundle = 250 calls @ \$0.0002/call).
 
@@ -38,7 +38,7 @@ Shows a 25-PR GitHub MCP response dropping from **17,527 → 1,697 tokens (90.3%
 ### Show HN / r/ClaudeAI / r/mcp Body
 > Every time Claude Code or Cursor calls a GitHub, Jira, Confluence, or Playwright MCP server, the tool dumps 10k–20k tokens of verbose JSON metadata (`node_id`, `_links`, `avatar_url`, repeated keys, HTML boilerplate) into context.
 >
-> We built **PareMCP** (`paremcp.dev`), a paper-thin open-source MCP wrapper (`npx -y paremcp-proxy wrap -- ...`) backed by a zero-retention serverless compression engine:
+> We built **PareMCP** (`paremcp.dev`), a paper-thin open-source MCP wrapper (`npx -y pare-mcp-proxy wrap -- ...`) backed by a zero-retention serverless compression engine:
 >
 > - **90.3% saved** on GitHub PR lists (`17,527 → 1,697` tokens, 13ms)
 > - **86.8% saved** on Jira search (`10,141 → 1,335` tokens, 9ms)

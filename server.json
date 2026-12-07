@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "dev.paremcp/paremcp-proxy",
+  "name": "dev.paremcp/pare-mcp-proxy",
   "description": "Drop-in MCP proxy that cuts tool output token bloat by 70-90% in <25ms with zero retention and fail-open reliability.",
   "repository": {
     "url": "https://github.com/paremcp/pare-mcp",
@@ -10,7 +10,7 @@
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "paremcp-proxy",
+      "identifier": "pare-mcp-proxy",
       "version": "0.1.0",
       "transport": {
         "type": "stdio"
@@ -26,7 +26,7 @@
     },
     {
       "registryType": "pypi",
-      "identifier": "paremcp-proxy",
+      "identifier": "pare-mcp-proxy",
       "version": "0.1.0",
       "transport": {
         "type": "stdio"

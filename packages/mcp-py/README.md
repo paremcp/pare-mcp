@@ -1,11 +1,11 @@
-# paremcp-proxy (Python)
+# pare-mcp-proxy (Python)
 
-Lightweight, zero-dependency Python MCP proxy (`uvx paremcp-proxy`) and `@pare_tool` middleware decorator for LangGraph, CrewAI, and PydanticAI, powered by [paremcp.dev](https://paremcp.dev).
+Lightweight, zero-dependency Python MCP proxy (`uvx pare-mcp-proxy`) and `@pare_tool` middleware decorator for LangGraph, CrewAI, and PydanticAI, powered by [paremcp.dev](https://paremcp.dev).
 
 ## Quickstart
 
 ```bash
-uvx paremcp-proxy wrap -- uvx mcp-server-postgres postgresql://...
+uvx pare-mcp-proxy wrap -- uvx mcp-server-postgres postgresql://...
 ```
 
 ```python
