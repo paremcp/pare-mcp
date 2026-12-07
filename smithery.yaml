@@ -1,0 +1,39 @@
+# Smithery configuration: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - pareApiKey
+      - upstreamCommand
+    properties:
+      pareApiKey:
+        type: string
+        description: PareMCP API key from https://paremcp.dev (2,500 free calls/month)
+      upstreamCommand:
+        type: string
+        description: Upstream MCP server command to wrap (e.g., "npx -y @modelcontextprotocol/server-github")
+      pareFormat:
+        type: string
+        enum: ["compact", "json", "markdown"]
+        default: "compact"
+        description: Output compression format
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: [
+        "-y",
+        "pare-mcp-proxy",
+        "wrap",
+        `--format=${config.pareFormat || "compact"}`,
+        "--",
+        ...config.upstreamCommand.trim().split(/\s+/)
+      ],
+      env: {
+        PARE_API_KEY: config.pareApiKey
+      }
+    })
+  exampleConfig:
+    pareApiKey: "pare_live_your_key_here"
+    upstreamCommand: "npx -y @modelcontextprotocol/server-github"
+    pareFormat: "compact"

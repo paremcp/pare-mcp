@@ -15,3 +15,5 @@ from pare_mcp import pare_tool
 def list_open_prs(repo: str) -> list[dict]:
     ...
 ```
+
+<!-- mcp-name: dev.paremcp/pare-mcp-proxy -->

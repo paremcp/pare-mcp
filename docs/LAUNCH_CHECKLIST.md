@@ -1,25 +1,24 @@
 # PareMCP Launch & Distribution Checklist
 
-## 1. Package Publishing (npm org `@pare-mcp` + PyPI `pare-mcp`)
+## 1. Package Publishing (`pare-mcp-proxy` on npm + PyPI via OIDC)
+
+- [x] **npm**: [`pare-mcp-proxy`](https://www.npmjs.com/package/pare-mcp-proxy) (zero-token OIDC Trusted Publishing via `.github/workflows/publish.yml`)
+- [x] **PyPI**: [`pare-mcp-proxy`](https://pypi.org/project/pare-mcp-proxy/) (zero-token OIDC Trusted Publishing via `.github/workflows/publish.yml`)
+
+Release a new version:
 
 ```bash
-# TypeScript CLI (unscoped pare-mcp or pare-mcp-proxy)
-cd packages/mcp-ts
-npm run build && npm test
-npm publish --access public
-
-# Python CLI + @pare_tool decorator
-cd packages/mcp-py
-uv build
-uv publish
+# Bump version in packages/mcp-ts/package.json, packages/mcp-py/pyproject.toml,
+# packages/mcp-py/pare_mcp/__init__.py, and server.json, merge to main, then:
+git tag -a vX.Y.Z -m "Release vX.Y.Z" && git push origin vX.Y.Z
 ```
 
 ## 2. Ecosystem & Directory Listings
 
-- [ ] **Official MCP Registry**: Publish using [`server.json`](../server.json) via `mcp-publisher publish`.
-- [ ] **Smithery**: Submit `github.com/paremcp/pare-mcp` with `npx -y pare-mcp-proxy wrap -- ...`.
-- [ ] **Glama & mcp.so**: Submit repository URL + link to `benchmarks/RESULTS.md`.
-- [ ] **x402scan / MPP Directory**: Register `https://api.paremcp.dev/v1/pare` and `/v1/billing/x402-session` (\$0.05 bundle = 250 calls @ \$0.0002/call).
+- [x] **Official MCP Registry**: [`dev.paremcp/pare-mcp-proxy`](https://registry.modelcontextprotocol.io/v0.1/servers?search=dev.paremcp/pare-mcp-proxy) (auto-propagates to GitHub MCP Registry & Glama; HTTP domain proof at `https://paremcp.dev/.well-known/mcp-registry-auth`).
+- [ ] **Smithery**: Submit `https://github.com/paremcp/pare-mcp` (pre-configured via [`smithery.yaml`](../smithery.yaml)).
+- [ ] **Glama & mcp.so**: Confirm auto-ingestion on Glama and submit `https://github.com/paremcp/pare-mcp` on `https://mcp.so/submit`.
+- [ ] **x402scan / MPP Directory**: Register `https://api.paremcp.dev/v1/pare` and `/v1/billing/x402-session` (\$0.05 bundle = 250 calls @ \$0.0002/call) once CDP facilitator credentials are live.
 
 ## 3. Record 15-Second Terminal Demo GIF
 

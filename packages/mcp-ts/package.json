@@ -1,6 +1,7 @@
 {
   "name": "pare-mcp-proxy",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "dev.paremcp/pare-mcp-proxy",
   "description": "Paper-thin MCP proxy that cuts tool output token bloat by 70-90% via paremcp.dev",
   "license": "MIT",
   "type": "module",
