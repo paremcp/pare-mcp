@@ -780,3 +780,92 @@ th.num {
     padding: 24px;
   }
 }
+
+/* Self-Serve API Key & Stripe Top-Up Panel */
+.billing-panel {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.billing-col h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 6px;
+}
+
+.billing-col p {
+  margin: 0 0 14px;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.billing-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.billing-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.billing-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.pack-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.billing-feedback {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  word-break: break-all;
+  display: none;
+}
+
+.billing-feedback.show {
+  display: block;
+}
+
+.billing-feedback.ok {
+  background: var(--save-soft);
+  border-color: hsl(146, 30%, 80%);
+  color: var(--save);
+}
+
+.billing-feedback.err {
+  background: var(--accent-soft);
+  border-color: hsl(14, 50%, 80%);
+  color: var(--accent-hover);
+}
+
+@media (max-width: 860px) {
+  .billing-panel {
+    grid-template-columns: 1fr;
+  }
+}

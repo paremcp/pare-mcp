@@ -273,6 +273,33 @@
             </ul>
           </article>
         </div>
+
+        <div class="billing-panel" id="billing">
+          <div class="billing-col">
+            <h3>1. Get a Free API Key</h3>
+            <p>Instant key with 2,500 free calls/month. We store only a one-way SHA-256 hash.</p>
+            <div class="billing-row">
+              <input id="signup-email" class="billing-input" type="email" placeholder="you@company.dev" aria-label="Developer email" />
+              <button id="signup-btn" class="btn btn-primary" type="button">Issue Key</button>
+            </div>
+            <div id="signup-feedback" class="billing-feedback" role="status"></div>
+          </div>
+
+          <div class="billing-col">
+            <h3>2. Check Balance &amp; Top Up Credits</h3>
+            <p>Paste your <code>pare_live_...</code> key to inspect balance or purchase prepaid credits via Stripe.</p>
+            <div class="billing-row">
+              <input id="billing-key" class="billing-input" type="password" placeholder="pare_live_..." aria-label="PareMCP API key" />
+              <button id="balance-btn" class="btn btn-secondary" type="button">Check</button>
+            </div>
+            <div class="pack-buttons">
+              <button class="btn btn-secondary pack-btn" data-pack="5" type="button">Top Up $5 (25k calls)</button>
+              <button class="btn btn-secondary pack-btn" data-pack="25" type="button">Top Up $25 (125k)</button>
+              <button class="btn btn-secondary pack-btn" data-pack="100" type="button">Top Up $100 (500k)</button>
+            </div>
+            <div id="billing-feedback" class="billing-feedback" role="status"></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>

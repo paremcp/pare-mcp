@@ -537,3 +537,114 @@ wireCopy("copy-code-btn", () => qsCode.textContent);
 rawInput.value = makePreset("github");
 setQuickstart("mcp");
 refreshPlayground();
+
+// Live Self-Serve API Key Signup, Balance Check & Stripe Checkout Wiring
+const PARE_API_BASE = "https://api.paremcp.dev";
+
+function showFeedback(el, msg, kind) {
+  el.textContent = msg;
+  el.className = `billing-feedback show ${kind}`;
+}
+
+const signupBtn = document.getElementById("signup-btn");
+const signupEmail = document.getElementById("signup-email");
+const signupFeedback = document.getElementById("signup-feedback");
+const billingKey = document.getElementById("billing-key");
+const balanceBtn = document.getElementById("balance-btn");
+const billingFeedback = document.getElementById("billing-feedback");
+
+if (signupBtn) {
+  signupBtn.addEventListener("click", async () => {
+    const email = (signupEmail.value || "").trim();
+    if (!email) {
+      showFeedback(signupFeedback, "Enter your email address first.", "err");
+      return;
+    }
+    signupBtn.disabled = true;
+    showFeedback(signupFeedback, "Issuing API key...", "");
+    try {
+      const res = await fetch(`${PARE_API_BASE}/v1/accounts/signup`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showFeedback(signupFeedback, data.message || "Could not issue key.", "err");
+      } else {
+        billingKey.value = data.api_key;
+        showFeedback(
+          signupFeedback,
+          `API Key (save now!): ${data.api_key}\nRun: npx -y pare-mcp-proxy login ${data.api_key}`,
+          "ok"
+        );
+      }
+    } catch {
+      showFeedback(signupFeedback, "Network error reaching api.paremcp.dev.", "err");
+    } finally {
+      signupBtn.disabled = false;
+    }
+  });
+}
+
+if (balanceBtn) {
+  balanceBtn.addEventListener("click", async () => {
+    const key = (billingKey.value || "").trim();
+    if (!key) {
+      showFeedback(billingFeedback, "Paste your pare_live_... API key first.", "err");
+      return;
+    }
+    showFeedback(billingFeedback, "Checking balance...", "");
+    try {
+      const res = await fetch(`${PARE_API_BASE}/v1/accounts/me`, {
+        headers: { Authorization: `Bearer ${key}` },
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showFeedback(billingFeedback, data.message || "Invalid API key.", "err");
+      } else {
+        showFeedback(
+          billingFeedback,
+          `Free tier: ${data.free_calls_remaining.toLocaleString()} / ${data.free_monthly_calls.toLocaleString()} left this month | Prepaid: $${Number(data.credit_balance_usd).toFixed(4)} (${data.paid_calls_remaining.toLocaleString()} calls)`,
+          "ok"
+        );
+      }
+    } catch {
+      showFeedback(billingFeedback, "Network error checking balance.", "err");
+    }
+  });
+}
+
+document.querySelectorAll(".pack-btn").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const key = (billingKey.value || "").trim();
+    if (!key) {
+      showFeedback(billingFeedback, "Paste your pare_live_... API key first so credits bind to your account.", "err");
+      return;
+    }
+    const pack = btn.dataset.pack;
+    showFeedback(billingFeedback, `Creating Stripe Checkout session for $${pack}...`, "");
+    try {
+      const res = await fetch(`${PARE_API_BASE}/v1/billing/checkout`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${key}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ pack }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.checkout_url) {
+        showFeedback(billingFeedback, data.message || "Stripe checkout not ready yet.", "err");
+      } else {
+        window.location.href = data.checkout_url;
+      }
+    } catch {
+      showFeedback(billingFeedback, "Network error creating Stripe Checkout session.", "err");
+    }
+  });
+});
+
+if (new URLSearchParams(window.location.search).get("topup") === "success" && billingFeedback) {
+  showFeedback(billingFeedback, "Payment received! Credits appear in your balance within seconds.", "ok");
+}
