@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.paremcp/pare-mcp",
+  "description": "Drop-in MCP proxy wrapper that cuts tool output token bloat by 60-90% in <25ms with zero retention and fail-open reliability.",
+  "repository": {
+    "url": "https://github.com/paremcp/pare-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "pare-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PARE_API_KEY",
+          "description": "PareMCP API key from paremcp.dev (2,500 free calls/month)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "pypi",
+      "identifier": "pare-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PARE_API_KEY",
+          "description": "PareMCP API key from paremcp.dev (2,500 free calls/month)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

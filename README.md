@@ -64,10 +64,28 @@ def list_open_prs(repo: str) -> list[dict]:
     ...
 ```
 
-## Packages
+## Benchmarks (Top 15 MCP Servers)
 
-- [`packages/mcp-ts`](packages/mcp-ts) — Primary TypeScript CLI (`npx -y pare-mcp`) and SDK (zero runtime dependencies, `< 150ms` cold start).
+Pure Stage 1 deterministic pruning (zero LLM calls, **100% key facts preserved**, **6.18ms median latency**):
+
+| MCP Server | Original Tokens | Pared Tokens | Saved |
+| --- | ---: | ---: | ---: |
+| **Playwright** (`browser_snapshot`) | 2,929 | 281 | **90.4%** |
+| **GitHub** (`list_pull_requests`) | 17,527 | 1,697 | **90.3%** |
+| **Confluence** (`search_pages`) | 6,733 | 792 | **88.2%** |
+| **Jira** (`search_issues`) | 10,141 | 1,335 | **86.8%** |
+| **Stripe** (`list_charges`) | 6,523 | 1,897 | **70.9%** |
+| **All 15 Servers Combined** | **91,642** | **26,747** | **70.8%** |
+
+See the full reproducible table in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md).
+
+## Packages & Assets
+
+- [`packages/mcp-ts`](packages/mcp-ts) — Primary TypeScript CLI (`npx -y pare-mcp`, npm org `@pare-mcp`) and SDK (zero runtime dependencies, `< 150ms` cold start).
 - [`packages/mcp-py`](packages/mcp-py) — Lightweight Python CLI (`uvx pare-mcp`) and `@pare_tool` decorator (stdlib-only, zero runtime dependencies).
+- [`benchmarks/`](benchmarks) — Reproducible 15-server MCP benchmark harness + terminal demo script.
+- [`site/`](site) — Static landing page, live interactive browser playground, Zero-Retention Privacy Policy, and Terms of Service for `paremcp.dev`.
+- [`server.json`](server.json) — Official MCP Registry manifest.
 
 ## License
 
