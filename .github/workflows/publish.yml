@@ -26,7 +26,13 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm test
-      - run: npm publish --provenance --access public
+      - run: |
+          VER=$(node -p "require('./package.json').version")
+          if npm view "pare-mcp-proxy@${VER}" version >/dev/null 2>&1; then
+            echo "pare-mcp-proxy@${VER} already published on npm — skipping."
+          else
+            npm publish --provenance --access public
+          fi
 
   publish-pypi:
     runs-on: ubuntu-latest
