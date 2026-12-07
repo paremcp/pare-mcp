@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#181715"/>
+  <!-- Geometric bold "P" -->
+  <path fill="#F7F5F0" fill-rule="evenodd" d="M13 16h15.5c6.9 0 11.5 4.2 11.5 10.6 0 6.5-4.6 10.7-11.5 10.7H20.5V48H13V16zm7.5 6.4v8.5h7.3c3 0 4.8-1.6 4.8-4.25s-1.8-4.25-4.8-4.25h-7.3z"/>
+  <!-- Sharp terracotta slash "/" -->
+  <path fill="#E05A2B" d="M47.8 15.5h6.7L43.2 48.5h-6.7l11.3-33z"/>
+</svg>
