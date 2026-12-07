@@ -36,7 +36,7 @@ const QUICKSTART_SNIPPETS = {
     "github": {
       "command": "npx",
       "args": [
-        "-y", "pare-mcp", "wrap", "--",
+        "-y", "@pare-mcp/cli", "wrap", "--",
         "npx", "-y", "@modelcontextprotocol/server-github"
       ],
       "env": {
@@ -48,9 +48,9 @@ const QUICKSTART_SNIPPETS = {
 }
 
 # Or auto-wrap your existing Claude Code / Cursor / Windsurf configs:
-# npx pare-mcp login pare_live_...
-# npx pare-mcp init
-# npx pare-mcp stats`,
+# npx -y @pare-mcp/cli login pare_live_...
+# npx -y @pare-mcp/cli init
+# npx -y @pare-mcp/cli stats`,
   python: `# Wrap any stdio MCP server with uvx:
 # uvx pare-mcp wrap -- uvx mcp-server-postgres postgresql://...
 

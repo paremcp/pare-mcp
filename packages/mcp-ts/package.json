@@ -1,9 +1,12 @@
 {
-  "name": "pare-mcp",
+  "name": "@pare-mcp/cli",
   "version": "0.1.0",
-  "description": "Paper-thin MCP wrapper that cuts tool output token bloat by 60-85% via paremcp.dev",
+  "description": "Paper-thin MCP wrapper that cuts tool output token bloat by 70-90% via paremcp.dev",
   "license": "MIT",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "bin": {
     "pare-mcp": "./dist/cli.js"
   },
@@ -16,7 +19,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "engines": {
     "node": ">=20.0.0"

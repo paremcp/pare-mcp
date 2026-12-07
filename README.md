@@ -15,7 +15,7 @@ Wrap any existing stdio MCP server in one line with zero local dependencies:
       "command": "npx",
       "args": [
         "-y",
-        "pare-mcp",
+        "@pare-mcp/cli",
         "wrap",
         "--",
         "npx",
@@ -34,10 +34,10 @@ Wrap any existing stdio MCP server in one line with zero local dependencies:
 Or auto-wrap your existing IDE configs (creates a `.pare.bak` backup and is 100% reversible):
 
 ```bash
-npx pare-mcp login pare_live_...
-npx pare-mcp init
-npx pare-mcp stats      # See cumulative tokens & LLM dollars saved
-npx pare-mcp unwrap     # Clean rollback anytime
+npx -y @pare-mcp/cli login pare_live_...
+npx -y @pare-mcp/cli init
+npx -y @pare-mcp/cli stats      # See cumulative tokens & LLM dollars saved
+npx -y @pare-mcp/cli unwrap     # Clean rollback anytime
 ```
 
 ## Why Developers Keep It Turned On
