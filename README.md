@@ -1,1 +1,74 @@
 # pare-mcp
+
+> Cut MCP & agent tool-output token bloat by **60–85%** in **< 25ms** — drop-in, zero-retention, fail-open.
+
+Powered by [paremcp.dev](https://paremcp.dev).
+
+## 30-Second Quickstart (Claude Code, Cursor, Windsurf, Claude Desktop)
+
+Wrap any existing stdio MCP server in one line with zero local dependencies:
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "pare-mcp",
+        "wrap",
+        "--",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "PARE_API_KEY": "pare_live_...",
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_..."
+      }
+    }
+  }
+}
+```
+
+Or auto-wrap your existing IDE configs (creates a `.pare.bak` backup and is 100% reversible):
+
+```bash
+npx pare-mcp login pare_live_...
+npx pare-mcp init
+npx pare-mcp stats      # See cumulative tokens & LLM dollars saved
+npx pare-mcp unwrap     # Clean rollback anytime
+```
+
+## Why Developers Keep It Turned On
+
+- **Your credentials stay local**: `pare-mcp` executes your upstream MCP servers on your machine and forwards *only* the raw tool output to `api.paremcp.dev/v1/pare`.
+- **Zero-retention by architecture**: Payloads are compressed in memory and never logged or stored. Stage 2 caches only anonymized JSON key-path schemas.
+- **Fail-open guarantee**: Strict 1.5s default timeout (configurable via `--timeout`). If `api.paremcp.dev` is ever slow, unreachable, or out of credits, `pare-mcp` transparently returns the original untouched tool output so agent runs never break.
+- **Auto-adaptive output**: Emits ultra-compact header-once tabular text for LLM `text` blocks and strictly valid pruned JSON for `structuredContent` (or pass `--format=json|compact|markdown`).
+- **Prompt-cache friendly**: Leaves upstream `tools/list` schemas untouched by default; pass `--inject-intent` to let models supply an optional `_pare_intent` hint (stripped before reaching upstream MCP servers).
+
+## Python (`uvx pare-mcp` & `@pare_tool`)
+
+```bash
+uvx pare-mcp wrap -- uvx mcp-server-postgres postgresql://...
+```
+
+For **LangGraph, CrewAI, and PydanticAI**:
+
+```python
+from pare_mcp import pare_tool
+
+@pare_tool(intent="return open PR numbers, titles, and authors")
+def list_open_prs(repo: str) -> list[dict]:
+    ...
+```
+
+## Packages
+
+- [`packages/mcp-ts`](packages/mcp-ts) — Primary TypeScript CLI (`npx -y pare-mcp`) and SDK (zero runtime dependencies, `< 150ms` cold start).
+- [`packages/mcp-py`](packages/mcp-py) — Lightweight Python CLI (`uvx pare-mcp`) and `@pare_tool` decorator (stdlib-only, zero runtime dependencies).
+
+## License
+
+MIT

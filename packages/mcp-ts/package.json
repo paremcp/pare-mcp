@@ -1,0 +1,49 @@
+{
+  "name": "pare-mcp",
+  "version": "0.1.0",
+  "description": "Paper-thin MCP wrapper that cuts tool output token bloat by 60-85% via paremcp.dev",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pare-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "llm",
+    "tokens",
+    "compression",
+    "ai-agents",
+    "x402"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paremcp/pare-mcp.git",
+    "directory": "packages/mcp-ts"
+  },
+  "homepage": "https://paremcp.dev",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
