@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zero-Retention Privacy &amp; Data Processing Policy — PareMCP</title>
+  <meta name="description" content="PareMCP processes tool payloads strictly in memory with zero payload logging, zero payload storage, and anonymized key-path-only caching." />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">P/</span>
+        <span>PareMCP</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="terms.html">Terms of Service</a>
+        <a class="nav-cta" href="https://github.com/paremcp/pare-mcp" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="prose">
+      <h1>Zero-Retention Privacy &amp; Data Processing Policy</h1>
+      <p><strong>Effective Date:</strong> December 2026 &middot; <strong>Service:</strong> paremcp.dev / api.paremcp.dev</p>
+
+      <h2>1. In-Memory Payload Processing Only</h2>
+      <p>All upstream tool outputs sent to <code>POST /v1/pare</code> are parsed, pruned, and serialized strictly in volatile memory inside ephemeral AWS Lambda execution environments in <code>us-east-1</code>. PareMCP <strong>never logs, persists, archives, or trains on</strong> customer payload contents or raw values.</p>
+
+      <h2>2. Credentials Never Leave Your Environment</h2>
+      <p>When using the open-source <code>pare-mcp</code> wrapper, your upstream MCP servers (GitHub, Jira, Postgres, Linear, Stripe, Slack, etc.) execute locally on your machine or infrastructure. Upstream API tokens and database credentials are never transmitted to PareMCP.</p>
+
+      <h2>3. Anonymized Schema Caching (Stage 2)</h2>
+      <p>To accelerate repeated intent-based field projections, PareMCP extracts a structural JSON key-type tree (field names and primitive types only, capped at 4 KB). Before hashing or sending a schema tree to AWS Bedrock (Claude Haiku) on a cache miss:</p>
+      <ul>
+        <li>Zero string, numeric, boolean, or array values are included.</li>
+        <li>Dynamic map keys resembling emails, UUIDs, numeric IDs, URLs, or high-entropy tokens are collapsed to <code>&lt;dynamic_key&gt;</code>.</li>
+        <li>Only the resulting structural hash and deterministic JMESPath expression are stored in DynamoDB with an automatic TTL (7 days).</li>
+      </ul>
+
+      <h2>4. Telemetry &amp; Operational Logs</h2>
+      <p>Operational logs emit strictly whitelisted numeric/structural metrics: <code>request_id</code>, one-way hashed <code>account_hash</code>, anonymized <code>shape_hash</code>, token counts, percentage saved, cache status, and latency. Raw API keys and payload contents are excluded by code.</p>
+
+      <h2>5. Account &amp; Billing Information</h2>
+      <p>We store only your account identifier, SHA-256 hash of your API key, monthly usage counters, and prepaid credit balance. Payment card details are processed exclusively by Stripe; on-chain HTTP 402 settlements are verified via our x402 facilitator without storing private keys.</p>
+    </article>
+  </main>
+</body>
+</html>

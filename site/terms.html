@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms of Service — PareMCP</title>
+  <meta name="description" content="Terms of Service for PareMCP (paremcp.dev) API and open-source wrapper." />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">P/</span>
+        <span>PareMCP</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a class="nav-cta" href="https://github.com/paremcp/pare-mcp" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="prose">
+      <h1>Terms of Service</h1>
+      <p><strong>Effective Date:</strong> December 2026 &middot; <strong>Service:</strong> paremcp.dev / api.paremcp.dev</p>
+
+      <h2>1. Service Scope</h2>
+      <p>PareMCP provides a stateless payload compression and field-projection API (<code>api.paremcp.dev</code>) and open-source MIT-licensed client wrappers (<code>pare-mcp</code>). Because wrappers are designed to fail open, you remain responsible for validating outputs used in high-stakes or regulated automated workflows.</p>
+
+      <h2>2. Acceptable Use &amp; Anti-Abuse</h2>
+      <p>You agree not to: (a) attempt to bypass rate limits, payload size caps, or daily synthesis quotas; (b) use the optional HTTP proxy endpoint to probe private networks, cloud metadata endpoints, or conduct DDoS/scraping attacks; or (c) intentionally submit adversarial payloads designed to exhaust compute resources. We reserve the right to throttle or suspend abusive API keys immediately.</p>
+
+      <h2>3. Billing, Credits &amp; HTTP 402</h2>
+      <p>Free tier quotas (currently 2,500 calls/month) reset monthly and may be adjusted with reasonable notice. Prepaid credit packs purchased via Stripe and x402 micro-session bundles are billed at the published per-call rate (currently $0.0002/call) and are non-refundable once consumed.</p>
+
+      <h2>4. Disclaimer &amp; Limitation of Liability</h2>
+      <p>The service is provided "as is" without warranties of any kind. To the maximum extent permitted by law, PareMCP's aggregate liability arising out of or relating to the service is capped at the total fees paid by you to PareMCP in the twelve (12) months preceding the claim (or $50 USD if you are on the free tier).</p>
+    </article>
+  </main>
+</body>
+</html>

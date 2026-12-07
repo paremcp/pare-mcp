@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PareMCP — Cut MCP Tool Output Tokens by 70–90% in &lt;25ms</title>
+  <meta name="description" content="Drop-in open-source MCP wrapper backed by a zero-retention serverless compression engine. Shrink bloated GitHub, Jira, Playwright, and REST payloads by 70-90% at $0.0002/call." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">P/</span>
+        <span>PareMCP</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#playground">Playground</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Zero-Retention</a>
+        <a class="nav-cta" href="https://github.com/paremcp/pare-mcp" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="hero-eyebrow">paremcp.dev &middot; Sub-Penny Context Compression for MCP &amp; AI Agents</p>
+        <h1>Cut MCP tool bloat by 70–90% before it hits context.</h1>
+        <p class="hero-sub">
+          A single GitHub, Jira, or Playwright MCP call dumps 15,000+ tokens of noisy metadata into your LLM context.
+          Wrap any MCP server in one line with <code>pare-mcp</code> and keep credentials strictly local, zero payload retention, and fail-open reliability.
+        </p>
+
+        <div class="install-bar">
+          <div class="cmd-box">
+            <span class="cmd-prompt">$</span>
+            <code id="hero-cmd">npx -y pare-mcp wrap -- npx -y @modelcontextprotocol/server-github</code>
+            <button class="btn-copy" id="copy-hero-btn" type="button">Copy</button>
+          </div>
+          <a class="btn btn-primary" href="#playground">Try Live Playground</a>
+          <a class="btn btn-secondary" href="#benchmarks">15-Server Benchmarks</a>
+        </div>
+
+        <div class="hero-metrics">
+          <span><strong>70.8%</strong> avg token cut across 15 MCP servers</span>
+          <span><strong>6.2ms</strong> median Stage 1 latency</span>
+          <span><strong>$0.0002</strong> per call (2,500 free/mo)</span>
+          <span><strong>0 bytes</strong> payload retained or logged</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="playground">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Live Compression Playground</h2>
+            <p class="section-desc">Paste any bloated MCP JSON or HTML payload below — no signup required. Runs the Stage 1 deterministic pruner live in your browser.</p>
+          </div>
+        </div>
+
+        <div class="playground-shell">
+          <div class="playground-toolbar">
+            <div class="preset-group" role="tablist" aria-label="Sample payloads">
+              <button class="tab-btn active" data-preset="github" type="button">GitHub PRs</button>
+              <button class="tab-btn" data-preset="jira" type="button">Jira Sprint</button>
+              <button class="tab-btn" data-preset="confluence" type="button">Confluence HAL</button>
+              <button class="tab-btn" data-preset="playwright" type="button">Playwright HTML</button>
+              <button class="tab-btn" data-preset="stripe" type="button">Stripe Charges</button>
+            </div>
+            <div class="format-group" role="group" aria-label="Output format">
+              <button class="tab-btn active" data-format="compact" type="button">compact</button>
+              <button class="tab-btn" data-format="json" type="button">json</button>
+              <button class="tab-btn" data-format="markdown" type="button">markdown</button>
+            </div>
+          </div>
+
+          <div class="intent-row">
+            <label class="intent-label" for="intent-input">X-Agent-Intent:</label>
+            <input id="intent-input" class="intent-input" type="text" placeholder="Optional: e.g. 'open PR numbers, titles, and diff_url' (preserves referenced keys)" />
+          </div>
+
+          <div class="playground-stats">
+            <div class="stat-cell">
+              <span class="stat-label">Original Tokens</span>
+              <span class="stat-value" id="stat-orig">0</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">Pared Tokens</span>
+              <span class="stat-value" id="stat-pared">0</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">Tokens Saved</span>
+              <span class="stat-value saved" id="stat-pct">0%</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">Est. Saved / 1k Calls</span>
+              <span class="stat-value saved" id="stat-usd">$0.00</span>
+            </div>
+          </div>
+
+          <div class="playground-panes">
+            <div class="pane">
+              <div class="pane-head">
+                <span>RAW UPSTREAM TOOL OUTPUT</span>
+                <span id="raw-bytes">0 bytes</span>
+              </div>
+              <textarea id="raw-input" class="pane-editor" spellcheck="false" aria-label="Raw tool output JSON or HTML"></textarea>
+            </div>
+            <div class="pane">
+              <div class="pane-head">
+                <span>PARED OUTPUT SENT TO LLM</span>
+                <span id="pared-bytes">0 bytes</span>
+              </div>
+              <pre id="pared-output" class="pane-output"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-box">
+          <div class="calc-controls">
+            <label for="calls-slider">
+              <span>Daily Agent Tool Calls</span>
+              <code id="calls-label">10,000 / day</code>
+            </label>
+            <input id="calls-slider" type="range" min="500" max="100000" step="500" value="10000" />
+            <label for="model-select">
+              <span>Downstream LLM Input Price</span>
+            </label>
+            <select id="model-select" class="calc-select">
+              <option value="3.0">Claude Sonnet 4 ($3.00 / 1M input tokens)</option>
+              <option value="15.0">Claude Opus 4 ($15.00 / 1M input tokens)</option>
+              <option value="2.5">GPT-4o ($2.50 / 1M input tokens)</option>
+              <option value="1.25">Gemini 2.5 Pro ($1.25 / 1M input tokens)</option>
+            </select>
+          </div>
+          <div class="calc-summary">
+            <span class="stat-label">Estimated Net Monthly Savings</span>
+            <div class="calc-big" id="calc-net">$0 / mo</div>
+            <div class="calc-meta" id="calc-detail">LLM savings vs. PareMCP cost at $0.0002/call</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Top-15 MCP Server Benchmarks</h2>
+            <p class="section-desc">Measured locally on Stage 1 deterministic pruning (zero LLM calls, 100% key facts preserved). Reproduce via <code>benchmarks/run_benchmarks.py</code>.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>MCP Server</th>
+                <th>Tool</th>
+                <th class="num">Original</th>
+                <th class="num">Pared</th>
+                <th class="num">Saved</th>
+                <th>Footprint</th>
+                <th class="num">Latency</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>30-Second Native Integration</h2>
+            <p class="section-desc">Paper-thin open-source clients (~150 lines TS, ~100 lines Python) with zero local pruning dependencies and automatic 1.5s fail-open safety.</p>
+          </div>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-tabs">
+            <div class="code-tab-list" role="tablist">
+              <button class="code-tab active" data-code="mcp" type="button">Claude Code / Cursor</button>
+              <button class="code-tab" data-code="python" type="button">Python / LangGraph</button>
+              <button class="code-tab" data-code="http" type="button">Direct HTTP / x402</button>
+            </div>
+            <button class="btn-copy" id="copy-code-btn" type="button">Copy</button>
+          </div>
+          <pre class="code-pre"><code id="quickstart-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trust">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Built for Production Security Reviews</h2>
+            <p class="section-desc">Designed so engineering teams can adopt PareMCP without routing secrets through a third-party proxy.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Credentials Stay Local</h3>
+            <p><code>pare-mcp</code> executes upstream MCP servers on your machine. GitHub, Postgres, Linear, and Stripe tokens never leave your environment—only raw tool responses hit <code>/v1/pare</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Zero-Retention by Architecture</h3>
+            <p>Payloads are pruned in memory and never logged or stored. Stage 2 schema caching hashes only structural JSON key-trees with dynamic PII keys collapsed to <code>&lt;dynamic_key&gt;</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Fail-Open Reliability</h3>
+            <p>Every wrapper enforces a strict timeout (default 1.5s). On network errors, timeouts, or quota depletion, <code>pare-mcp</code> returns the untouched upstream output so agents never break.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Sub-Penny, Scale-to-Zero Pricing</h2>
+            <p class="section-desc">No seat minimums, no enterprise contracts. Pay fractions of a cent per pared call—or settle autonomously via HTTP 402.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Developer Starter</h3>
+            <div class="price-tag">$0 <span class="price-unit">/ month</span></div>
+            <p>Generous monthly allowance to wrap your daily Claude Code and Cursor workflows.</p>
+            <ul class="price-list">
+              <li>&bull; 2,500 pared calls / month free</li>
+              <li>&bull; Full Stage 1 + global schema cache hits</li>
+              <li>&bull; 25 daily Stage 2 Bedrock mask syntheses</li>
+              <li>&bull; No credit card required</li>
+            </ul>
+          </article>
+
+          <article class="card price-card-featured">
+            <h3>Prepaid Credits</h3>
+            <div class="price-tag">$0.0002 <span class="price-unit">/ call</span></div>
+            <p>Top up $5, $25, or $100 via Stripe Checkout. Credits never expire and burn down atomically.</p>
+            <ul class="price-list">
+              <li>&bull; $5 pack = 25,000 pared calls</li>
+              <li>&bull; 500 daily Stage 2 Bedrock mask syntheses</li>
+              <li>&bull; Typically saves $0.01–$0.08 in LLM tokens/call</li>
+              <li>&bull; Zero monthly minimums</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Autonomous Agents (402)</h3>
+            <div class="price-tag">$0.05 <span class="price-unit">/ 250-call bundle</span></div>
+            <p>Zero-account HTTP 402 (x402) micro-sessions for headless swarms and cloud agents.</p>
+            <ul class="price-list">
+              <li>&bull; Settle once via <code>PAYMENT-SIGNATURE</code></li>
+              <li>&bull; Receive HMAC bearer token for 250 calls</li>
+              <li>&bull; Same $0.0002/call unit economics</li>
+              <li>&bull; Replay-protected, stateless verification</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 PareMCP &middot; Built for developers &amp; autonomous agents.</span>
+      <div class="footer-links">
+        <a href="https://github.com/paremcp/pare-mcp" target="_blank" rel="noopener">GitHub</a>
+        <a href="privacy.html">Zero-Retention Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
